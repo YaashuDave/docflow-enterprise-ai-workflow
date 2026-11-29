@@ -1,0 +1,17 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - run: uv sync --frozen
+      - run: uv run ruff check src tests
+      - run: uv run pytest -q   # offline: scripted LLM + real MCP server, no API keys needed
+      # Plumbing gate: the full 200-workflow harness end to end with a scripted model. Catches broken
+      # wiring (MCP, agent loop, rules, verifier, scoring) on every push at zero model cost.
+      - run: uv run docflow eval --name ci-scripted --backend scripted --concurrency 8
+      - run: uv run docflow gate ci-scripted --min-task 1 --min-tool 1 --min-grounded 1

@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docflow Review</title>
+<style>
+:root {
+  --bg: #f6f7f9; --panel: #ffffff; --text: #1b1f24; --muted: #5d6673; --line: #dde1e6;
+  --accent: #2557d6; --ok: #1a7f45; --warn: #a86400; --bad: #c2321f; --chip: #eef1f5;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0f1216; --panel: #171b21; --text: #e6e9ed; --muted: #9aa3ae; --line: #2a3038;
+          --accent: #6f95ff; --ok: #4cc27f; --warn: #e0a344; --bad: #f2735f; --chip: #222831; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+       font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+header { display: flex; align-items: center; gap: 16px; padding: 12px 20px; background: var(--panel);
+         border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+header h1 { font-size: 16px; margin: 0; }
+header .who { margin-left: auto; color: var(--muted); display: flex; gap: 8px; align-items: center; }
+main { display: grid; grid-template-columns: 340px 1fr; gap: 16px; padding: 16px 20px; max-width: 1500px;
+       margin: 0 auto; }
+@media (max-width: 900px) { main { grid-template-columns: 1fr; padding: 12px 16px; } }
+section { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px; }
+h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 0 0 10px; }
+h3 { font-size: 15px; margin: 18px 0 8px; }
+textarea, input, select { width: 100%; font: inherit; color: var(--text); background: var(--bg);
+                          border: 1px solid var(--line); border-radius: 6px; padding: 8px; }
+textarea { min-height: 110px; resize: vertical; }
+button { font: inherit; border: 1px solid var(--line); background: var(--chip); color: var(--text);
+         border-radius: 6px; padding: 7px 12px; cursor: pointer; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button:disabled { opacity: .5; cursor: default; }
+.row { display: flex; gap: 8px; align-items: center; margin-top: 8px; flex-wrap: wrap; }
+.tabs { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 8px; }
+.tabs button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+.list { display: flex; flex-direction: column; gap: 6px; max-height: 60vh; overflow: auto; }
+.item { padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+.item:hover, .item.sel { border-color: var(--accent); }
+.item .meta { color: var(--muted); font-size: 12px; }
+.badge { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; font-weight: 600;
+         background: var(--chip); }
+.APPROVE, .PASS { color: var(--ok); } .REJECT, .FAIL { color: var(--bad); }
+.ROUTE_FOR_APPROVAL, .REQUEST_INFO { color: var(--accent); } .HOLD_FOR_REVIEW, .MISSING_EVIDENCE { color: var(--warn); }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+td, th { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; }
+pre { white-space: pre-wrap; word-break: break-word; background: var(--bg); border: 1px solid var(--line);
+      border-radius: 6px; padding: 10px; font-size: 12.5px; max-height: 320px; overflow: auto; margin: 0; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 1100px) { .grid2 { grid-template-columns: 1fr; } }
+.muted { color: var(--muted); } .err { color: var(--bad); }
+.empty { color: var(--muted); padding: 30px; text-align: center; }
+.cite { font-size: 12px; color: var(--accent); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Docflow · document-to-action review</h1>
+  <span id="ready" class="muted"></span>
+  <div class="who"><span id="me"></span>
+    <input id="apikey" type="password" placeholder="API key" style="width:180px;display:none">
+  </div>
+</header>
+<main>
+  <div style="display:flex;flex-direction:column;gap:16px">
+    <section>
+      <h2>Submit a document</h2>
+      <textarea id="doc" placeholder="Paste an invoice, purchase request, expense report, access request..."></textarea>
+      <div class="row">
+        <button class="primary" id="send">Process</button>
+        <input type="file" id="file" style="flex:1;min-width:0">
+      </div>
+      <div id="sendmsg" class="muted" style="margin-top:6px"></div>
+    </section>
+    <section>
+      <h2>Work queue</h2>
+      <div class="tabs" id="tabs"></div>
+      <div class="list" id="list"></div>
+    </section>
+  </div>
+  <section id="detail"><div class="empty">Select a workflow to see its evidence, checks and recommendation.</div></section>
+</main>
+<script>
+"use strict";
+const ACTIONS = ["APPROVE", "REJECT", "REQUEST_INFO", "ROUTE_FOR_APPROVAL", "HOLD_FOR_REVIEW"];
+const TABS = [["pending_review", "Needs review"], ["completed", "Auto-completed"], ["closed", "Reviewed"],
+              ["running", "Running"], ["failed", "Failed"], ["", "All"]];
+let tab = "pending_review", selected = null, authMode = "none";
+
+function key() { try { return sessionStorage.getItem("docflow-key") || ""; } catch { return ""; } }
+async function api(path, opts = {}) {
+  const headers = Object.assign({}, opts.headers || {});
+  if (key()) headers["x-api-key"] = key();
+  const r = await fetch(path, Object.assign({}, opts, { headers }));
+  const body = r.headers.get("content-type")?.includes("json") ? await r.json() : await r.text();
+  if (!r.ok) throw new Error((body && body.detail) || r.statusText);
+  return body;
+}
+// All untrusted text (documents, model output) goes through textContent: no HTML injection.
+function el(tag, attrs = {}, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") n.className = v; else if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+    else n.setAttribute(k, v);
+  }
+  for (const k of kids.flat()) if (k != null) n.append(k instanceof Node ? k : document.createTextNode(String(k)));
+  return n;
+}
+const badge = (v) => el("span", { class: `badge ${v}` }, String(v).replaceAll("_", " "));
+
+async function boot() {
+  const ki = document.getElementById("apikey");
+  ki.value = key();
+  ki.addEventListener("change", () => { try { sessionStorage.setItem("docflow-key", ki.value); } catch {} refresh(); });
+  try {
+    const r = await fetch("/readyz").then((x) => x.json());
+    authMode = r.auth_mode || (r.detail ? "?" : "none");
+    document.getElementById("ready").textContent = r.model ? `model ${r.model}` + (r.warning ? " · auth disabled (dev)" : "") : (r.detail || "");
+  } catch (e) { document.getElementById("ready").textContent = "API unreachable"; }
+  if (authMode === "api_key") ki.style.display = "";
+  const tabs = document.getElementById("tabs");
+  for (const [v, label] of TABS) tabs.append(el("button", { onclick: () => { tab = v; refresh(); }, "data-v": v }, label));
+  document.getElementById("send").addEventListener("click", send);
+  refresh();
+  setInterval(refresh, 5000);
+}
+
+async function refresh() {
+  for (const b of document.querySelectorAll("#tabs button")) b.classList.toggle("on", b.dataset.v === tab);
+  try {
+    const me = await api("/v1/me");
+    document.getElementById("me").textContent = `${me.name} · ${me.roles.join(", ")}`;
+  } catch (e) { document.getElementById("me").textContent = authMode === "entra" ? "Sign-in required (Entra ID token)" : e.message; return; }
+  const list = document.getElementById("list");
+  try {
+    const items = await api("/v1/workflows" + (tab ? `?status=${tab}` : ""));
+    list.replaceChildren(...(items.length ? items.map(item) : [el("div", { class: "empty" }, "Nothing here.")]));
+  } catch (e) { list.replaceChildren(el("div", { class: "err" }, e.message)); }
+}
+
+function item(w) {
+  const rec = w.result?.recommendation;
+  return el("div", { class: "item" + (w.id === selected ? " sel" : ""), onclick: () => show(w.id) },
+    el("div", {}, rec ? badge(rec.action) : badge(w.status), " ", w.result?.doc_type?.replaceAll("_", " ") || ""),
+    el("div", { class: "meta" }, `${w.id} · ${w.submitted_by} · ${w.submitted_utc.replace("T", " ").slice(0, 16)}`));
+}
+
+async function send() {
+  const msg = document.getElementById("sendmsg"), f = document.getElementById("file").files[0];
+  const text = document.getElementById("doc").value.trim();
+  if (!f && !text) { msg.textContent = "Paste text or choose a file."; return; }
+  msg.textContent = "Processing…";
+  try {
+    let w;
+    if (f) { const fd = new FormData(); fd.append("file", f); w = await api("/v1/workflows/upload?wait=true", { method: "POST", body: fd }); }
+    else w = await api("/v1/workflows?wait=true", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ document: text }) });
+    msg.textContent = `${w.id}: ${w.status}`;
+    document.getElementById("doc").value = ""; document.getElementById("file").value = "";
+    tab = w.status; await refresh(); show(w.id);
+  } catch (e) { msg.textContent = e.message; msg.className = "err"; }
+}
+
+async function show(id) {
+  selected = id;
+  const d = document.getElementById("detail");
+  let w, doc, audit = null;
+  try { [w, doc] = await Promise.all([api(`/v1/workflows/${id}`), api(`/v1/workflows/${id}/document`)]); }
+  catch (e) { d.replaceChildren(el("div", { class: "err" }, e.message)); return; }
+  try { audit = await api(`/v1/workflows/${id}/audit`); } catch {}
+  const r = w.result || {}, rec = r.recommendation;
+  const out = [el("h2", {}, `${w.id} · ${w.status.replaceAll("_", " ")}`)];
+  if (rec) {
+    out.push(el("div", { class: "row" }, badge(rec.action), rec.route_to ? el("span", {}, `→ ${rec.route_to}`) : null,
+      el("span", { class: "muted" }, `memo by ${rec.generated_by}` + (r.grounding ? ` · grounded ${Math.round(100 * r.grounding.supported_statements / Math.max(1, r.grounding.statements))}%` : ""))));
+    out.push(el("p", {}, rec.summary));
+    out.push(el("ul", {}, rec.reasons.map((x) => el("li", {}, x.statement, " ", el("span", { class: "cite" }, x.citations.join(", "))))));
+  }
+  if (r.error) out.push(el("p", { class: "err" }, `Pipeline error (failed closed): ${r.error}`));
+  if (w.review) out.push(el("p", {}, `Reviewed by ${w.review.reviewer}: ${w.review.decision} → `, badge(w.final_action), w.review.comment ? ` — ${w.review.comment}` : ""));
+  if (w.status === "pending_review" && rec) out.push(reviewForm(w));
+  out.push(el("h3", {}, "Policy checks"), el("table", {}, el("tr", {}, el("th", {}, "Clause"), el("th", {}, "Check"), el("th", {}, "Status"), el("th", {}, "Detail")),
+    (r.checks || []).filter((c) => c.status !== "NOT_APPLICABLE").map((c) => el("tr", {}, el("td", {}, c.clause_id), el("td", {}, c.name), el("td", {}, badge(c.status)), el("td", {}, c.detail)))));
+  out.push(el("h3", {}, "Evidence (MCP tool calls)"), el("table", {}, el("tr", {}, el("th", {}, "Tool"), el("th", {}, "By"), el("th", {}, "Arguments"), el("th", {}, "Result")),
+    (r.tool_calls || []).map((t) => el("tr", {}, el("td", {}, t.tool), el("td", {}, t.source), el("td", {}, JSON.stringify(t.arguments)),
+      el("td", {}, el("pre", {}, t.error ? `error: ${t.error}` : JSON.stringify(t.result, null, 1)))))));
+  out.push(el("div", { class: "grid2" },
+    el("div", {}, el("h3", {}, "Document"), el("pre", {}, doc.document)),
+    el("div", {}, el("h3", {}, "Extracted fields"), el("pre", {}, JSON.stringify(r.fields || {}, null, 1)))));
+  if (audit) out.push(el("h3", {}, "Audit trail"), el("table", {}, audit.map((a) => el("tr", {}, el("td", {}, a.ts_utc.replace("T", " ").slice(0, 19)), el("td", {}, a.actor), el("td", {}, a.event), el("td", { class: "muted" }, JSON.stringify(a.detail))))));
+  d.replaceChildren(...out);
+  for (const n of document.querySelectorAll(".item")) n.classList.toggle("sel", n.textContent.includes(id));
+}
+
+function reviewForm(w) {
+  const sel = el("select", {}, ACTIONS.map((a) => el("option", { value: a }, a.replaceAll("_", " "))));
+  const comment = el("input", { placeholder: "Comment (required to override)" });
+  const msg = el("span", { class: "err" });
+  async function go(decision) {
+    try {
+      await api(`/v1/workflows/${w.id}/review`, { method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ decision, override_action: decision === "override" ? sel.value : null, comment: comment.value || null }) });
+      await refresh(); show(w.id);
+    } catch (e) { msg.textContent = e.message; }
+  }
+  return el("section", { style: "margin-top:12px" }, el("h2", {}, "Your decision"),
+    el("div", { class: "row" }, el("button", { class: "primary", onclick: () => go("accept") }, "Accept recommendation")),
+    el("div", { class: "row" }, el("span", {}, "or override to"), el("div", { style: "flex:1;min-width:160px" }, sel)),
+    el("div", { class: "row" }, comment), el("div", { class: "row" }, el("button", { onclick: () => go("override") }, "Override"), msg));
+}
+boot();
+</script>
+</body>
+</html>

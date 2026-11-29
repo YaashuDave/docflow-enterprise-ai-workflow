@@ -1,0 +1,34 @@
+# Model quality gate against the real Azure OpenAI deployment. Manual trigger only (it costs money:
+# ~$0.015 per workflow with GPT-5.2, so the default 40-workflow sample is ~$0.60). Run it before
+# merging prompt, tool-description, model or framework changes. Needs repository secrets
+# AZURE_OPENAI_ENDPOINT, AZURE_OPENAI_API_KEY, AZURE_OPENAI_CHAT_DEPLOYMENT.
+name: model-eval
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Number of workflows (200 = full suite)"
+        default: "40"
+      dataset:
+        description: "dev | holdout"
+        default: "holdout"
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    env:
+      AZURE_OPENAI_ENDPOINT: ${{ secrets.AZURE_OPENAI_ENDPOINT }}
+      AZURE_OPENAI_API_KEY: ${{ secrets.AZURE_OPENAI_API_KEY }}
+      AZURE_OPENAI_CHAT_DEPLOYMENT: ${{ secrets.AZURE_OPENAI_CHAT_DEPLOYMENT }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - run: uv sync --frozen
+      - run: uv run docflow eval --name ci-model --backend azure --dataset ${{ inputs.dataset }} --limit ${{ inputs.limit }} --concurrency 4
+      - run: uv run docflow gate ci-model
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-report
+          path: runs/ci-model/

@@ -1,0 +1,77 @@
+[project]
+name = "docflow"
+version = "0.1.0"
+description = "DocFlow - enterprise document-to-action agent (Semantic Kernel, LangChain, MCP, FastAPI) with an evaluation harness"
+authors = [
+    { name = "YaashuDave" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "azure-ai-evaluation>=1.18.12",
+    "azure-identity>=1.27.0",
+    "fastapi>=0.165.0",
+    "httpx>=0.29.0",
+    "langchain-community>=0.4.2",
+    "langchain-core>=1.8.5",
+    "langchain-mcp-adapters>=0.3.2",
+    "langchain-ollama>=1.2.0",
+    "langchain-openai>=1.8.5",
+    "langchain-text-splitters>=1.2.0",
+    "langgraph>=1.2.24",
+    "mcp>=1.9",
+    "opentelemetry-exporter-otlp-proto-http>=1.45.2",
+    "opentelemetry-instrumentation-fastapi>=0.66b2",
+    "opentelemetry-sdk>=1.45.2",
+    "pydantic>=2.13.5",
+    "pydantic-settings>=2.16.3",
+    "pyjwt[crypto]>=2.15.1",
+    "pypdf>=7.2.0",
+    "python-multipart>=0.0.34",
+    "rank-bm25>=0.2.2",
+    "rich>=15.0.0",
+    "semantic-kernel[mcp]>=1.47.0",
+    "typer>=0.29.3",
+    "uvicorn[standard]>=0.55.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.1,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.6",
+]
+
+[project.scripts]
+docflow = "docflow.cli:app"
+
+[project.optional-dependencies]
+realdocs = [
+    "azure-ai-documentintelligence>=1.0.2",
+    "pyarrow>=26.0.1",
+]
+azure-monitor = [
+    "azure-monitor-opentelemetry>=1.8.12",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "ASYNC", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003", "B008"]  # B008: FastAPI File()/Query() idiom
+
+[tool.ruff.lint.per-file-ignores]
+"src/docflow/datagen/*" = ["E501"]  # document templates

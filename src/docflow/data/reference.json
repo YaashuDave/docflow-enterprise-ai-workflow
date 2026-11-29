@@ -1,0 +1,2804 @@
+{
+ "vendors": [
+  {
+   "vendor_id": "V-1001",
+   "name": "Fabrikam Industrial Supply Inc.",
+   "country": "United States",
+   "currency": "USD",
+   "status": "ACTIVE",
+   "tax_id": "51-3530829",
+   "bank_country": "United States"
+  },
+  {
+   "vendor_id": "V-1002",
+   "name": "Northwind Logistics LLC",
+   "country": "United States",
+   "currency": "USD",
+   "status": "ACTIVE",
+   "tax_id": "60-1810111",
+   "bank_country": "United States"
+  },
+  {
+   "vendor_id": "V-1003",
+   "name": "Adatum Analytics Ltd",
+   "country": "United Kingdom",
+   "currency": "GBP",
+   "status": "ACTIVE",
+   "tax_id": "GB177777868",
+   "bank_country": "United Kingdom"
+  },
+  {
+   "vendor_id": "V-1004",
+   "name": "Litware Software GmbH",
+   "country": "Germany",
+   "currency": "EUR",
+   "status": "ACTIVE",
+   "tax_id": "DE981836553",
+   "bank_country": "Germany"
+  },
+  {
+   "vendor_id": "V-1005",
+   "name": "Tailspin Packaging Co.",
+   "country": "United States",
+   "currency": "USD",
+   "status": "ACTIVE",
+   "tax_id": "78-2579240",
+   "bank_country": "United States"
+  },
+  {
+   "vendor_id": "V-1006",
+   "name": "Proseware Inc.",
+   "country": "United States",
+   "currency": "USD",
+   "status": "ACTIVE",
+   "tax_id": "56-1973060",
+   "bank_country": "United States"
+  },
+  {
+   "vendor_id": "V-1007",
+   "name": "Wide World Importers",
+   "country": "United States",
+   "currency": "USD",
+   "status": "ACTIVE",
+   "tax_id": "74-4602037",
+   "bank_country": "United States"
+  },
+  {
+   "vendor_id": "V-1008",
+   "name": "Woodgrove Consulting Group",
+   "country": "United States",
+   "currency": "USD",
+   "status": "ACTIVE",
+   "tax_id": "14-2441955",
+   "bank_country": "United States"
+  },
+  {
+   "vendor_id": "V-1009",
+   "name": "Blue Yonder Freight Ltd",
+   "country": "United Kingdom",
+   "currency": "GBP",
+   "status": "ACTIVE",
+   "tax_id": "GB565623510",
+   "bank_country": "United Kingdom"
+  },
+  {
+   "vendor_id": "V-1010",
+   "name": "Coho Components Corp.",
+   "country": "United States",
+   "currency": "USD",
+   "status": "ACTIVE",
+   "tax_id": "63-2171979",
+   "bank_country": "United States"
+  },
+  {
+   "vendor_id": "V-1011",
+   "name": "Meridian Steel Works",
+   "country": "United States",
+   "currency": "USD",
+   "status": "ACTIVE",
+   "tax_id": "40-2521911",
+   "bank_country": "United States"
+  },
+  {
+   "vendor_id": "V-1012",
+   "name": "Harbor Point Electrical",
+   "country": "United States",
+   "currency": "USD",
+   "status": "ACTIVE",
+   "tax_id": "80-8122250",
+   "bank_country": "United States"
+  },
+  {
+   "vendor_id": "V-1013",
+   "name": "Summit Safety Gear LLC",
+   "country": "United States",
+   "currency": "USD",
+   "status": "ACTIVE",
+   "tax_id": "17-3077052",
+   "bank_country": "United States"
+  },
+  {
+   "vendor_id": "V-1014",
+   "name": "Keystone Calibration Services",
+   "country": "United States",
+   "currency": "USD",
+   "status": "ACTIVE",
+   "tax_id": "38-2037872",
+   "bank_country": "United States"
+  },
+  {
+   "vendor_id": "V-1015",
+   "name": "Bluewater Chemicals Inc.",
+   "country": "United States",
+   "currency": "USD",
+   "status": "ACTIVE",
+   "tax_id": "83-7655194",
+   "bank_country": "United States"
+  },
+  {
+   "vendor_id": "V-1016",
+   "name": "Cedar Ridge IT Services",
+   "country": "United States",
+   "currency": "USD",
+   "status": "ACTIVE",
+   "tax_id": "16-4709137",
+   "bank_country": "United States"
+  },
+  {
+   "vendor_id": "V-1017",
+   "name": "Ironclad Fasteners Inc.",
+   "country": "United States",
+   "currency": "USD",
+   "status": "ACTIVE",
+   "tax_id": "15-3234302",
+   "bank_country": "United States"
+  },
+  {
+   "vendor_id": "V-1018",
+   "name": "Pinnacle Office Supplies",
+   "country": "United States",
+   "currency": "USD",
+   "status": "ACTIVE",
+   "tax_id": "47-8031986",
+   "bank_country": "United States"
+  },
+  {
+   "vendor_id": "V-1019",
+   "name": "Silverline Cloud Hosting",
+   "country": "United States",
+   "currency": "USD",
+   "status": "ACTIVE",
+   "tax_id": "28-2976225",
+   "bank_country": "United States"
+  },
+  {
+   "vendor_id": "V-1020",
+   "name": "Granite Facility Services",
+   "country": "United States",
+   "currency": "USD",
+   "status": "ACTIVE",
+   "tax_id": "83-6175466",
+   "bank_country": "United States"
+  },
+  {
+   "vendor_id": "V-1021",
+   "name": "Lumen Print & Signage",
+   "country": "United States",
+   "currency": "USD",
+   "status": "ACTIVE",
+   "tax_id": "81-4032085",
+   "bank_country": "United States"
+  },
+  {
+   "vendor_id": "V-1022",
+   "name": "Orbit Telecom Solutions",
+   "country": "Canada",
+   "currency": "CAD",
+   "status": "ACTIVE",
+   "tax_id": "CA210655224",
+   "bank_country": "Canada"
+  },
+  {
+   "vendor_id": "V-1023",
+   "name": "Vertex Machining GmbH",
+   "country": "Germany",
+   "currency": "EUR",
+   "status": "ACTIVE",
+   "tax_id": "DE724488420",
+   "bank_country": "Germany"
+  },
+  {
+   "vendor_id": "V-1024",
+   "name": "Evergreen Waste Solutions",
+   "country": "United States",
+   "currency": "USD",
+   "status": "ACTIVE",
+   "tax_id": "83-4151952",
+   "bank_country": "United States"
+  },
+  {
+   "vendor_id": "V-1025",
+   "name": "Polaris Lab Supplies",
+   "country": "United States",
+   "currency": "USD",
+   "status": "ACTIVE",
+   "tax_id": "57-2634613",
+   "bank_country": "United States"
+  },
+  {
+   "vendor_id": "V-1026",
+   "name": "Redwood Staffing Partners",
+   "country": "United States",
+   "currency": "USD",
+   "status": "ACTIVE",
+   "tax_id": "80-2053424",
+   "bank_country": "United States"
+  },
+  {
+   "vendor_id": "V-1027",
+   "name": "Sterling Translation Services",
+   "country": "United Kingdom",
+   "currency": "GBP",
+   "status": "ACTIVE",
+   "tax_id": "GB705985840",
+   "bank_country": "United Kingdom"
+  },
+  {
+   "vendor_id": "V-1028",
+   "name": "Atlas Forklift Rental",
+   "country": "United States",
+   "currency": "USD",
+   "status": "ACTIVE",
+   "tax_id": "17-4455413",
+   "bank_country": "United States"
+  },
+  {
+   "vendor_id": "V-1029",
+   "name": "Quantum Sensors GmbH",
+   "country": "Germany",
+   "currency": "EUR",
+   "status": "ACTIVE",
+   "tax_id": "DE633021001",
+   "bank_country": "Germany"
+  },
+  {
+   "vendor_id": "V-1030",
+   "name": "Nordic Bearings AB",
+   "country": "Sweden",
+   "currency": "EUR",
+   "status": "ACTIVE",
+   "tax_id": "SE830573909",
+   "bank_country": "Sweden"
+  },
+  {
+   "vendor_id": "V-1031",
+   "name": "Sakura Precision KK",
+   "country": "Japan",
+   "currency": "JPY",
+   "status": "ACTIVE",
+   "tax_id": "JP670930264",
+   "bank_country": "Japan"
+  },
+  {
+   "vendor_id": "V-1032",
+   "name": "Maple Leaf Hydraulics Inc.",
+   "country": "Canada",
+   "currency": "CAD",
+   "status": "ACTIVE",
+   "tax_id": "CA559123743",
+   "bank_country": "Canada"
+  },
+  {
+   "vendor_id": "V-1033",
+   "name": "Thames Engineering Ltd",
+   "country": "United Kingdom",
+   "currency": "GBP",
+   "status": "ACTIVE",
+   "tax_id": "GB934543046",
+   "bank_country": "United Kingdom"
+  },
+  {
+   "vendor_id": "V-1034",
+   "name": "Rhine Automation GmbH",
+   "country": "Germany",
+   "currency": "EUR",
+   "status": "ACTIVE",
+   "tax_id": "DE437312955",
+   "bank_country": "Germany"
+  },
+  {
+   "vendor_id": "V-1035",
+   "name": "Brightpath Training Ltd",
+   "country": "United Kingdom",
+   "currency": "GBP",
+   "status": "ACTIVE",
+   "tax_id": "GB599936196",
+   "bank_country": "United Kingdom"
+  },
+  {
+   "vendor_id": "V-1036",
+   "name": "Contour Plastics LLC",
+   "country": "United States",
+   "currency": "USD",
+   "status": "INACTIVE",
+   "tax_id": "84-8603172",
+   "bank_country": "United States"
+  },
+  {
+   "vendor_id": "V-1037",
+   "name": "Gemini Freight Brokers",
+   "country": "United States",
+   "currency": "USD",
+   "status": "INACTIVE",
+   "tax_id": "56-6029255",
+   "bank_country": "United States"
+  },
+  {
+   "vendor_id": "V-1038",
+   "name": "Apex Valve & Fitting",
+   "country": "United States",
+   "currency": "USD",
+   "status": "BLOCKED",
+   "tax_id": "41-4015985",
+   "bank_country": "United States"
+  },
+  {
+   "vendor_id": "V-1039",
+   "name": "Halcyon Media Group",
+   "country": "United States",
+   "currency": "USD",
+   "status": "BLOCKED",
+   "tax_id": "99-5095259",
+   "bank_country": "United States"
+  },
+  {
+   "vendor_id": "V-1040",
+   "name": "Driftwood Catering Co.",
+   "country": "United States",
+   "currency": "USD",
+   "status": "INACTIVE",
+   "tax_id": "20-6037344",
+   "bank_country": "United States"
+  }
+ ],
+ "employees": [
+  {
+   "employee_id": "E-1000",
+   "name": "Leila Kowalski",
+   "title": "Chief Financial Officer",
+   "department": "Finance",
+   "status": "ACTIVE",
+   "employment_type": "EMPLOYEE",
+   "manager_id": null,
+   "director_id": null,
+   "cost_center": "CC-110",
+   "roles": {}
+  },
+  {
+   "employee_id": "E-1001",
+   "name": "Ingrid Novak",
+   "title": "Director, Finance",
+   "department": "Finance",
+   "status": "ACTIVE",
+   "employment_type": "EMPLOYEE",
+   "manager_id": "E-1000",
+   "director_id": "E-1000",
+   "cost_center": "CC-110",
+   "roles": {}
+  },
+  {
+   "employee_id": "E-1002",
+   "name": "Samuel Murphy",
+   "title": "Director, Operations",
+   "department": "Operations",
+   "status": "ACTIVE",
+   "employment_type": "EMPLOYEE",
+   "manager_id": "E-1000",
+   "director_id": "E-1000",
+   "cost_center": "CC-120",
+   "roles": {}
+  },
+  {
+   "employee_id": "E-1003",
+   "name": "Chen Andersen",
+   "title": "Director, Engineering",
+   "department": "Engineering",
+   "status": "ACTIVE",
+   "employment_type": "EMPLOYEE",
+   "manager_id": "E-1000",
+   "director_id": "E-1000",
+   "cost_center": "CC-130",
+   "roles": {}
+  },
+  {
+   "employee_id": "E-1004",
+   "name": "Noah Okafor",
+   "title": "Director, IT",
+   "department": "IT",
+   "status": "ACTIVE",
+   "employment_type": "EMPLOYEE",
+   "manager_id": "E-1000",
+   "director_id": "E-1000",
+   "cost_center": "CC-140",
+   "roles": {}
+  },
+  {
+   "employee_id": "E-1005",
+   "name": "Leila Tanaka",
+   "title": "Director, Sales",
+   "department": "Sales",
+   "status": "ACTIVE",
+   "employment_type": "EMPLOYEE",
+   "manager_id": "E-1000",
+   "director_id": "E-1000",
+   "cost_center": "CC-150",
+   "roles": {}
+  },
+  {
+   "employee_id": "E-1006",
+   "name": "Priya Costa",
+   "title": "Director, HR",
+   "department": "HR",
+   "status": "ACTIVE",
+   "employment_type": "EMPLOYEE",
+   "manager_id": "E-1000",
+   "director_id": "E-1000",
+   "cost_center": "CC-160",
+   "roles": {}
+  },
+  {
+   "employee_id": "E-1007",
+   "name": "Fatima Nguyen",
+   "title": "Director, Procurement",
+   "department": "Procurement",
+   "status": "ACTIVE",
+   "employment_type": "EMPLOYEE",
+   "manager_id": "E-1000",
+   "director_id": "E-1000",
+   "cost_center": "CC-170",
+   "roles": {}
+  },
+  {
+   "employee_id": "E-1008",
+   "name": "Jonah Kowalski",
+   "title": "Director, Facilities",
+   "department": "Facilities",
+   "status": "ACTIVE",
+   "employment_type": "EMPLOYEE",
+   "manager_id": "E-1000",
+   "director_id": "E-1000",
+   "cost_center": "CC-180",
+   "roles": {}
+  },
+  {
+   "employee_id": "E-1009",
+   "name": "Omar Garcia",
+   "title": "Manager, Finance",
+   "department": "Finance",
+   "status": "ACTIVE",
+   "employment_type": "EMPLOYEE",
+   "manager_id": "E-1001",
+   "director_id": "E-1001",
+   "cost_center": "CC-110",
+   "roles": {}
+  },
+  {
+   "employee_id": "E-1010",
+   "name": "Diego Kim",
+   "title": "Associate",
+   "department": "Finance",
+   "status": "ACTIVE",
+   "employment_type": "EMPLOYEE",
+   "manager_id": "E-1009",
+   "director_id": "E-1001",
+   "cost_center": "CC-110",
+   "roles": {
+    "WORKDAY": [
+     "PAYROLL_ADMIN"
+    ]
+   }
+  },
+  {
+   "employee_id": "E-1011",
+   "name": "Elena Lee",
+   "title": "Engineer",
+   "department": "Finance",
+   "status": "ACTIVE",
+   "employment_type": "EMPLOYEE",
+   "manager_id": "E-1009",
+   "director_id": "E-1001",
+   "cost_center": "CC-110",
+   "roles": {
+    "GITHUB": [
+     "MAINTAINER"
+    ]
+   }
+  },
+  {
+   "employee_id": "E-1012",
+   "name": "Fatima Ivanova",
+   "title": "Engineer",
+   "department": "Finance",
+   "status": "ACTIVE",
+   "employment_type": "EMPLOYEE",
+   "manager_id": "E-1009",
+   "director_id": "E-1001",
+   "cost_center": "CC-110",
+   "roles": {
+    "WORKDAY": [
+     "PAYROLL_ADMIN"
+    ]
+   }
+  },
+  {
+   "employee_id": "E-1013",
+   "name": "Kofi Kowalski",
+   "title": "Associate",
+   "department": "Finance",
+   "status": "ACTIVE",
+   "employment_type": "EMPLOYEE",
+   "manager_id": "E-1009",
+   "director_id": "E-1001",
+   "cost_center": "CC-110",
+   "roles": {}
+  },
+  {
+   "employee_id": "E-1014",
+   "name": "Tomas Murphy",
+   "title": "Analyst",
+   "department": "Finance",
+   "status": "ACTIVE",
+   "employment_type": "CONTRACTOR",
+   "manager_id": "E-1009",
+   "director_id": "E-1001",
+   "cost_center": "CC-110",
+   "roles": {
+    "SALESFORCE": [
+     "SALES_USER"
+    ]
+   }
+  },
+  {
+   "employee_id": "E-1015",
+   "name": "Yuki Kim",
+   "title": "Manager, Operations",
+   "department": "Operations",
+   "status": "ACTIVE",
+   "employment_type": "EMPLOYEE",
+   "manager_id": "E-1002",
+   "director_id": "E-1002",
+   "cost_center": "CC-120",
+   "roles": {}
+  },
+  {
+   "employee_id": "E-1016",
+   "name": "Lucas Kowalski",
+   "title": "Analyst",
+   "department": "Operations",
+   "status": "TERMINATED",
+   "employment_type": "EMPLOYEE",
+   "manager_id": "E-1015",
+   "director_id": "E-1002",
+   "cost_center": "CC-120",
+   "roles": {}
+  },
+  {
+   "employee_id": "E-1017",
+   "name": "Liam Bauer",
+   "title": "Engineer",
+   "department": "Operations",
+   "status": "TERMINATED",
+   "employment_type": "EMPLOYEE",
+   "manager_id": "E-1015",
+   "director_id": "E-1002",
+   "cost_center": "CC-120",
+   "roles": {}
+  },
+  {
+   "employee_id": "E-1018",
+   "name": "Zoe Shah",
+   "title": "Coordinator",
+   "department": "Operations",
+   "status": "ACTIVE",
+   "employment_type": "EMPLOYEE",
+   "manager_id": "E-1015",
+   "director_id": "E-1002",
+   "cost_center": "CC-120",
+   "roles": {
+    "AWS_PROD": [
+     "DEVELOPER"
+    ]
+   }
+  },
+  {
+   "employee_id": "E-1019",
+   "name": "Chen Ivanova",
+   "title": "Coordinator",
+   "department": "Operations",
+   "status": "ACTIVE",
+   "employment_type": "EMPLOYEE",
+   "manager_id": "E-1015",
+   "director_id": "E-1002",
+   "cost_center": "CC-120",
+   "roles": {}
+  },
+  {
+   "employee_id": "E-1020",
+   "name": "Ingrid Moreau",
+   "title": "Engineer",
+   "department": "Operations",
+   "status": "TERMINATED",
+   "employment_type": "CONTRACTOR",
+   "manager_id": "E-1015",
+   "director_id": "E-1002",
+   "cost_center": "CC-120",
+   "roles": {}
+  },
+  {
+   "employee_id": "E-1021",
+   "name": "Ava Murphy",
+   "title": "Manager, Engineering",
+   "department": "Engineering",
+   "status": "ACTIVE",
+   "employment_type": "EMPLOYEE",
+   "manager_id": "E-1003",
+   "director_id": "E-1003",
+   "cost_center": "CC-130",
+   "roles": {}
+  },
+  {
+   "employee_id": "E-1022",
+   "name": "Mateo Schmidt",
+   "title": "Associate",
+   "department": "Engineering",
+   "status": "ACTIVE",
+   "employment_type": "EMPLOYEE",
+   "manager_id": "E-1021",
+   "director_id": "E-1003",
+   "cost_center": "CC-130",
+   "roles": {}
+  },
+  {
+   "employee_id": "E-1023",
+   "name": "Mia Kowalski",
+   "title": "Analyst",
+   "department": "Engineering",
+   "status": "ACTIVE",
+   "employment_type": "EMPLOYEE",
+   "manager_id": "E-1021",
+   "director_id": "E-1003",
+   "cost_center": "CC-130",
+   "roles": {
+    "WORKDAY": [
+     "PAYROLL_ADMIN"
+    ]
+   }
+  },
+  {
+   "employee_id": "E-1024",
+   "name": "Arjun Costa",
+   "title": "Engineer",
+   "department": "Engineering",
+   "status": "ACTIVE",
+   "employment_type": "EMPLOYEE",
+   "manager_id": "E-1021",
+   "director_id": "E-1003",
+   "cost_center": "CC-130",
+   "roles": {
+    "SALESFORCE": [
+     "SALES_USER"
+    ]
+   }
+  },
+  {
+   "employee_id": "E-1025",
+   "name": "Ethan Bauer",
+   "title": "Specialist",
+   "department": "Engineering",
+   "status": "ACTIVE",
+   "employment_type": "EMPLOYEE",
+   "manager_id": "E-1021",
+   "director_id": "E-1003",
+   "cost_center": "CC-130",
+   "roles": {
+    "SALESFORCE": [
+     "SALES_USER"
+    ]
+   }
+  },
+  {
+   "employee_id": "E-1026",
+   "name": "Hana Mensah",
+   "title": "Coordinator",
+   "department": "Engineering",
+   "status": "ACTIVE",
+   "employment_type": "CONTRACTOR",
+   "manager_id": "E-1021",
+   "director_id": "E-1003",
+   "cost_center": "CC-130",
+   "roles": {
+    "GITHUB": [
+     "MAINTAINER"
+    ]
+   }
+  },
+  {
+   "employee_id": "E-1027",
+   "name": "Noah Schmidt",
+   "title": "Manager, IT",
+   "department": "IT",
+   "status": "ACTIVE",
+   "employment_type": "EMPLOYEE",
+   "manager_id": "E-1004",
+   "director_id": "E-1004",
+   "cost_center": "CC-140",
+   "roles": {}
+  },
+  {
+   "employee_id": "E-1028",
+   "name": "Grace Mensah",
+   "title": "Associate",
+   "department": "IT",
+   "status": "ACTIVE",
+   "employment_type": "EMPLOYEE",
+   "manager_id": "E-1027",
+   "director_id": "E-1004",
+   "cost_center": "CC-140",
+   "roles": {}
+  },
+  {
+   "employee_id": "E-1029",
+   "name": "Lucas Grant",
+   "title": "Specialist",
+   "department": "IT",
+   "status": "TERMINATED",
+   "employment_type": "EMPLOYEE",
+   "manager_id": "E-1027",
+   "director_id": "E-1004",
+   "cost_center": "CC-140",
+   "roles": {}
+  },
+  {
+   "employee_id": "E-1030",
+   "name": "Yuki Tanaka",
+   "title": "Associate",
+   "department": "IT",
+   "status": "ACTIVE",
+   "employment_type": "EMPLOYEE",
+   "manager_id": "E-1027",
+   "director_id": "E-1004",
+   "cost_center": "CC-140",
+   "roles": {
+    "WORKDAY": [
+     "PAYROLL_ADMIN"
+    ]
+   }
+  },
+  {
+   "employee_id": "E-1031",
+   "name": "Lucas Ivanova",
+   "title": "Coordinator",
+   "department": "IT",
+   "status": "ACTIVE",
+   "employment_type": "EMPLOYEE",
+   "manager_id": "E-1027",
+   "director_id": "E-1004",
+   "cost_center": "CC-140",
+   "roles": {}
+  },
+  {
+   "employee_id": "E-1032",
+   "name": "Mateo Moreau",
+   "title": "Coordinator",
+   "department": "IT",
+   "status": "ACTIVE",
+   "employment_type": "CONTRACTOR",
+   "manager_id": "E-1027",
+   "director_id": "E-1004",
+   "cost_center": "CC-140",
+   "roles": {}
+  },
+  {
+   "employee_id": "E-1033",
+   "name": "Sofia Nguyen",
+   "title": "Manager, Sales",
+   "department": "Sales",
+   "status": "ACTIVE",
+   "employment_type": "EMPLOYEE",
+   "manager_id": "E-1005",
+   "director_id": "E-1005",
+   "cost_center": "CC-150",
+   "roles": {}
+  },
+  {
+   "employee_id": "E-1034",
+   "name": "Ethan Haddad",
+   "title": "Specialist",
+   "department": "Sales",
+   "status": "ACTIVE",
+   "employment_type": "EMPLOYEE",
+   "manager_id": "E-1033",
+   "director_id": "E-1005",
+   "cost_center": "CC-150",
+   "roles": {
+    "WORKDAY": [
+     "PAYROLL_ADMIN"
+    ]
+   }
+  },
+  {
+   "employee_id": "E-1035",
+   "name": "Ava Kowalski",
+   "title": "Associate",
+   "department": "Sales",
+   "status": "TERMINATED",
+   "employment_type": "EMPLOYEE",
+   "manager_id": "E-1033",
+   "director_id": "E-1005",
+   "cost_center": "CC-150",
+   "roles": {}
+  },
+  {
+   "employee_id": "E-1036",
+   "name": "Priya Silva",
+   "title": "Engineer",
+   "department": "Sales",
+   "status": "ACTIVE",
+   "employment_type": "EMPLOYEE",
+   "manager_id": "E-1033",
+   "director_id": "E-1005",
+   "cost_center": "CC-150",
+   "roles": {
+    "AWS_PROD": [
+     "DEVELOPER"
+    ]
+   }
+  },
+  {
+   "employee_id": "E-1037",
+   "name": "Ava Nguyen",
+   "title": "Coordinator",
+   "department": "Sales",
+   "status": "ACTIVE",
+   "employment_type": "EMPLOYEE",
+   "manager_id": "E-1033",
+   "director_id": "E-1005",
+   "cost_center": "CC-150",
+   "roles": {}
+  },
+  {
+   "employee_id": "E-1038",
+   "name": "Ravi Johansson",
+   "title": "Associate",
+   "department": "Sales",
+   "status": "ACTIVE",
+   "employment_type": "CONTRACTOR",
+   "manager_id": "E-1033",
+   "director_id": "E-1005",
+   "cost_center": "CC-150",
+   "roles": {}
+  },
+  {
+   "employee_id": "E-1039",
+   "name": "Elena Novak",
+   "title": "Manager, HR",
+   "department": "HR",
+   "status": "ACTIVE",
+   "employment_type": "EMPLOYEE",
+   "manager_id": "E-1006",
+   "director_id": "E-1006",
+   "cost_center": "CC-160",
+   "roles": {}
+  },
+  {
+   "employee_id": "E-1040",
+   "name": "Ethan Ivanova",
+   "title": "Associate",
+   "department": "HR",
+   "status": "ACTIVE",
+   "employment_type": "EMPLOYEE",
+   "manager_id": "E-1039",
+   "director_id": "E-1006",
+   "cost_center": "CC-160",
+   "roles": {
+    "WORKDAY": [
+     "PAYROLL_ADMIN"
+    ]
+   }
+  },
+  {
+   "employee_id": "E-1041",
+   "name": "Kofi Dubois",
+   "title": "Analyst",
+   "department": "HR",
+   "status": "ACTIVE",
+   "employment_type": "EMPLOYEE",
+   "manager_id": "E-1039",
+   "director_id": "E-1006",
+   "cost_center": "CC-160",
+   "roles": {}
+  },
+  {
+   "employee_id": "E-1042",
+   "name": "Grace Grant",
+   "title": "Associate",
+   "department": "HR",
+   "status": "ACTIVE",
+   "employment_type": "EMPLOYEE",
+   "manager_id": "E-1039",
+   "director_id": "E-1006",
+   "cost_center": "CC-160",
+   "roles": {
+    "SAP_FI": [
+     "AP_CLERK"
+    ]
+   }
+  },
+  {
+   "employee_id": "E-1043",
+   "name": "Zoe Mensah",
+   "title": "Analyst",
+   "department": "HR",
+   "status": "ACTIVE",
+   "employment_type": "EMPLOYEE",
+   "manager_id": "E-1039",
+   "director_id": "E-1006",
+   "cost_center": "CC-160",
+   "roles": {
+    "WORKDAY": [
+     "PAYROLL_ADMIN"
+    ]
+   }
+  },
+  {
+   "employee_id": "E-1044",
+   "name": "Arjun Kim",
+   "title": "Specialist",
+   "department": "HR",
+   "status": "ACTIVE",
+   "employment_type": "CONTRACTOR",
+   "manager_id": "E-1039",
+   "director_id": "E-1006",
+   "cost_center": "CC-160",
+   "roles": {}
+  },
+  {
+   "employee_id": "E-1045",
+   "name": "Grace Schmidt",
+   "title": "Manager, Procurement",
+   "department": "Procurement",
+   "status": "ACTIVE",
+   "employment_type": "EMPLOYEE",
+   "manager_id": "E-1007",
+   "director_id": "E-1007",
+   "cost_center": "CC-170",
+   "roles": {}
+  },
+  {
+   "employee_id": "E-1046",
+   "name": "Mia Novak",
+   "title": "Associate",
+   "department": "Procurement",
+   "status": "TERMINATED",
+   "employment_type": "EMPLOYEE",
+   "manager_id": "E-1045",
+   "director_id": "E-1007",
+   "cost_center": "CC-170",
+   "roles": {}
+  },
+  {
+   "employee_id": "E-1047",
+   "name": "Liam Okafor",
+   "title": "Analyst",
+   "department": "Procurement",
+   "status": "ACTIVE",
+   "employment_type": "EMPLOYEE",
+   "manager_id": "E-1045",
+   "director_id": "E-1007",
+   "cost_center": "CC-170",
+   "roles": {}
+  },
+  {
+   "employee_id": "E-1048",
+   "name": "Elena Nguyen",
+   "title": "Associate",
+   "department": "Procurement",
+   "status": "ACTIVE",
+   "employment_type": "EMPLOYEE",
+   "manager_id": "E-1045",
+   "director_id": "E-1007",
+   "cost_center": "CC-170",
+   "roles": {}
+  },
+  {
+   "employee_id": "E-1049",
+   "name": "Mia Johansson",
+   "title": "Associate",
+   "department": "Procurement",
+   "status": "ACTIVE",
+   "employment_type": "EMPLOYEE",
+   "manager_id": "E-1045",
+   "director_id": "E-1007",
+   "cost_center": "CC-170",
+   "roles": {}
+  },
+  {
+   "employee_id": "E-1050",
+   "name": "Ava Kim",
+   "title": "Specialist",
+   "department": "Procurement",
+   "status": "ACTIVE",
+   "employment_type": "CONTRACTOR",
+   "manager_id": "E-1045",
+   "director_id": "E-1007",
+   "cost_center": "CC-170",
+   "roles": {
+    "GITHUB": [
+     "MAINTAINER"
+    ]
+   }
+  },
+  {
+   "employee_id": "E-1051",
+   "name": "Kofi Mensah",
+   "title": "Manager, Facilities",
+   "department": "Facilities",
+   "status": "ACTIVE",
+   "employment_type": "EMPLOYEE",
+   "manager_id": "E-1008",
+   "director_id": "E-1008",
+   "cost_center": "CC-180",
+   "roles": {}
+  },
+  {
+   "employee_id": "E-1052",
+   "name": "Ethan Dubois",
+   "title": "Engineer",
+   "department": "Facilities",
+   "status": "ACTIVE",
+   "employment_type": "EMPLOYEE",
+   "manager_id": "E-1051",
+   "director_id": "E-1008",
+   "cost_center": "CC-180",
+   "roles": {
+    "AWS_PROD": [
+     "DEVELOPER"
+    ]
+   }
+  },
+  {
+   "employee_id": "E-1053",
+   "name": "Mateo Andersen",
+   "title": "Engineer",
+   "department": "Facilities",
+   "status": "ACTIVE",
+   "employment_type": "EMPLOYEE",
+   "manager_id": "E-1051",
+   "director_id": "E-1008",
+   "cost_center": "CC-180",
+   "roles": {
+    "WORKDAY": [
+     "PAYROLL_ADMIN"
+    ]
+   }
+  },
+  {
+   "employee_id": "E-1054",
+   "name": "Ivan Okafor",
+   "title": "Analyst",
+   "department": "Facilities",
+   "status": "ACTIVE",
+   "employment_type": "EMPLOYEE",
+   "manager_id": "E-1051",
+   "director_id": "E-1008",
+   "cost_center": "CC-180",
+   "roles": {}
+  },
+  {
+   "employee_id": "E-1055",
+   "name": "Marcus Kowalski",
+   "title": "Coordinator",
+   "department": "Facilities",
+   "status": "ACTIVE",
+   "employment_type": "EMPLOYEE",
+   "manager_id": "E-1051",
+   "director_id": "E-1008",
+   "cost_center": "CC-180",
+   "roles": {}
+  },
+  {
+   "employee_id": "E-1056",
+   "name": "Ivan Kowalski",
+   "title": "Engineer",
+   "department": "Facilities",
+   "status": "ACTIVE",
+   "employment_type": "CONTRACTOR",
+   "manager_id": "E-1051",
+   "director_id": "E-1008",
+   "cost_center": "CC-180",
+   "roles": {}
+  }
+ ],
+ "system_catalog": {
+  "SAP_FI": {
+   "owner_id": "E-1001",
+   "roles": {
+    "AP_CLERK": false,
+    "PAYMENT_APPROVER": false,
+    "VENDOR_MASTER_EDIT": false,
+    "GL_ACCOUNTANT": false,
+    "SAP_FI_ADMIN": true
+   },
+   "conflicts": [
+    [
+     "AP_CLERK",
+     "PAYMENT_APPROVER"
+    ],
+    [
+     "AP_CLERK",
+     "VENDOR_MASTER_EDIT"
+    ],
+    [
+     "PAYMENT_APPROVER",
+     "VENDOR_MASTER_EDIT"
+    ]
+   ]
+  },
+  "WORKDAY": {
+   "owner_id": "E-1006",
+   "roles": {
+    "HR_VIEWER": false,
+    "HR_PARTNER": false,
+    "COMP_ANALYST": false,
+    "PAYROLL_ADMIN": true
+   },
+   "conflicts": [
+    [
+     "PAYROLL_ADMIN",
+     "COMP_ANALYST"
+    ]
+   ]
+  },
+  "SALESFORCE": {
+   "owner_id": "E-1005",
+   "roles": {
+    "SALES_USER": false,
+    "SALES_MANAGER": false,
+    "DISCOUNT_APPROVER": false,
+    "SF_ADMIN": true
+   },
+   "conflicts": [
+    [
+     "SALES_USER",
+     "DISCOUNT_APPROVER"
+    ]
+   ]
+  },
+  "AWS_PROD": {
+   "owner_id": "E-1004",
+   "roles": {
+    "READ_ONLY": false,
+    "DEVELOPER": false,
+    "DEPLOYER": false,
+    "DBA": true,
+    "AWS_ADMIN": true
+   },
+   "conflicts": [
+    [
+     "DEVELOPER",
+     "DEPLOYER"
+    ]
+   ]
+  },
+  "GITHUB": {
+   "owner_id": "E-1003",
+   "roles": {
+    "MEMBER": false,
+    "MAINTAINER": false,
+    "RELEASE_MANAGER": false,
+    "ORG_OWNER": true
+   },
+   "conflicts": [
+    [
+     "MAINTAINER",
+     "RELEASE_MANAGER"
+    ]
+   ]
+  }
+ },
+ "budgets": {
+  "CC-110": {
+   "cost_center": "CC-110",
+   "department": "Finance",
+   "annual_budget": 900000,
+   "remaining": 412000,
+   "currency": "USD",
+   "fiscal_year": "FY2026"
+  },
+  "CC-120": {
+   "cost_center": "CC-120",
+   "department": "Operations",
+   "annual_budget": 2400000,
+   "remaining": 1150000,
+   "currency": "USD",
+   "fiscal_year": "FY2026"
+  },
+  "CC-130": {
+   "cost_center": "CC-130",
+   "department": "Engineering",
+   "annual_budget": 1800000,
+   "remaining": 760000,
+   "currency": "USD",
+   "fiscal_year": "FY2026"
+  },
+  "CC-140": {
+   "cost_center": "CC-140",
+   "department": "IT",
+   "annual_budget": 1500000,
+   "remaining": 640000,
+   "currency": "USD",
+   "fiscal_year": "FY2026"
+  },
+  "CC-150": {
+   "cost_center": "CC-150",
+   "department": "Sales",
+   "annual_budget": 700000,
+   "remaining": 255000,
+   "currency": "USD",
+   "fiscal_year": "FY2026"
+  },
+  "CC-160": {
+   "cost_center": "CC-160",
+   "department": "HR",
+   "annual_budget": 300000,
+   "remaining": 3200,
+   "currency": "USD",
+   "fiscal_year": "FY2026"
+  },
+  "CC-170": {
+   "cost_center": "CC-170",
+   "department": "Procurement",
+   "annual_budget": 250000,
+   "remaining": 96000,
+   "currency": "USD",
+   "fiscal_year": "FY2026"
+  },
+  "CC-180": {
+   "cost_center": "CC-180",
+   "department": "Facilities",
+   "annual_budget": 600000,
+   "remaining": 9000,
+   "currency": "USD",
+   "fiscal_year": "FY2026"
+  }
+ },
+ "purchase_orders": [
+  {
+   "po_number": "PO-450100",
+   "vendor_id": "V-1001",
+   "vendor_name": "Fabrikam Industrial Supply Inc.",
+   "cost_center": "CC-170",
+   "amount": 8000.0,
+   "remaining": 8000.0,
+   "currency": "USD",
+   "status": "OPEN"
+  },
+  {
+   "po_number": "PO-450101",
+   "vendor_id": "V-1002",
+   "vendor_name": "Northwind Logistics LLC",
+   "cost_center": "CC-130",
+   "amount": 18500.0,
+   "remaining": 9250.0,
+   "currency": "USD",
+   "status": "OPEN"
+  },
+  {
+   "po_number": "PO-450102",
+   "vendor_id": "V-1003",
+   "vendor_name": "Adatum Analytics Ltd",
+   "cost_center": "CC-120",
+   "amount": 45000.0,
+   "remaining": 33750.0,
+   "currency": "USD",
+   "status": "OPEN"
+  },
+  {
+   "po_number": "PO-450103",
+   "vendor_id": "V-1004",
+   "vendor_name": "Litware Software GmbH",
+   "cost_center": "CC-170",
+   "amount": 45000.0,
+   "remaining": 22500.0,
+   "currency": "USD",
+   "status": "OPEN"
+  },
+  {
+   "po_number": "PO-450104",
+   "vendor_id": "V-1005",
+   "vendor_name": "Tailspin Packaging Co.",
+   "cost_center": "CC-130",
+   "amount": 8000.0,
+   "remaining": 8000.0,
+   "currency": "USD",
+   "status": "OPEN"
+  },
+  {
+   "po_number": "PO-450105",
+   "vendor_id": "V-1006",
+   "vendor_name": "Proseware Inc.",
+   "cost_center": "CC-130",
+   "amount": 12000.0,
+   "remaining": 12000.0,
+   "currency": "USD",
+   "status": "OPEN"
+  },
+  {
+   "po_number": "PO-450106",
+   "vendor_id": "V-1007",
+   "vendor_name": "Wide World Importers",
+   "cost_center": "CC-180",
+   "amount": 60000.0,
+   "remaining": 60000.0,
+   "currency": "USD",
+   "status": "OPEN"
+  },
+  {
+   "po_number": "PO-450107",
+   "vendor_id": "V-1008",
+   "vendor_name": "Woodgrove Consulting Group",
+   "cost_center": "CC-130",
+   "amount": 32000.0,
+   "remaining": 32000.0,
+   "currency": "USD",
+   "status": "OPEN"
+  },
+  {
+   "po_number": "PO-450108",
+   "vendor_id": "V-1009",
+   "vendor_name": "Blue Yonder Freight Ltd",
+   "cost_center": "CC-120",
+   "amount": 4500.0,
+   "remaining": 4500.0,
+   "currency": "USD",
+   "status": "OPEN"
+  },
+  {
+   "po_number": "PO-450109",
+   "vendor_id": "V-1010",
+   "vendor_name": "Coho Components Corp.",
+   "cost_center": "CC-140",
+   "amount": 12000.0,
+   "remaining": 6000.0,
+   "currency": "USD",
+   "status": "OPEN"
+  },
+  {
+   "po_number": "PO-450110",
+   "vendor_id": "V-1011",
+   "vendor_name": "Meridian Steel Works",
+   "cost_center": "CC-150",
+   "amount": 18500.0,
+   "remaining": 18500.0,
+   "currency": "USD",
+   "status": "OPEN"
+  },
+  {
+   "po_number": "PO-450111",
+   "vendor_id": "V-1012",
+   "vendor_name": "Harbor Point Electrical",
+   "cost_center": "CC-140",
+   "amount": 18500.0,
+   "remaining": 13875.0,
+   "currency": "USD",
+   "status": "OPEN"
+  },
+  {
+   "po_number": "PO-450112",
+   "vendor_id": "V-1013",
+   "vendor_name": "Summit Safety Gear LLC",
+   "cost_center": "CC-170",
+   "amount": 32000.0,
+   "remaining": 24000.0,
+   "currency": "USD",
+   "status": "OPEN"
+  },
+  {
+   "po_number": "PO-450113",
+   "vendor_id": "V-1014",
+   "vendor_name": "Keystone Calibration Services",
+   "cost_center": "CC-160",
+   "amount": 12000.0,
+   "remaining": 12000.0,
+   "currency": "USD",
+   "status": "OPEN"
+  },
+  {
+   "po_number": "PO-450114",
+   "vendor_id": "V-1015",
+   "vendor_name": "Bluewater Chemicals Inc.",
+   "cost_center": "CC-130",
+   "amount": 60000.0,
+   "remaining": 30000.0,
+   "currency": "USD",
+   "status": "OPEN"
+  },
+  {
+   "po_number": "PO-450115",
+   "vendor_id": "V-1016",
+   "vendor_name": "Cedar Ridge IT Services",
+   "cost_center": "CC-180",
+   "amount": 12000.0,
+   "remaining": 12000.0,
+   "currency": "USD",
+   "status": "OPEN"
+  },
+  {
+   "po_number": "PO-450116",
+   "vendor_id": "V-1017",
+   "vendor_name": "Ironclad Fasteners Inc.",
+   "cost_center": "CC-130",
+   "amount": 12000.0,
+   "remaining": 12000.0,
+   "currency": "USD",
+   "status": "CLOSED"
+  },
+  {
+   "po_number": "PO-450117",
+   "vendor_id": "V-1018",
+   "vendor_name": "Pinnacle Office Supplies",
+   "cost_center": "CC-180",
+   "amount": 12000.0,
+   "remaining": 12000.0,
+   "currency": "USD",
+   "status": "OPEN"
+  },
+  {
+   "po_number": "PO-450118",
+   "vendor_id": "V-1019",
+   "vendor_name": "Silverline Cloud Hosting",
+   "cost_center": "CC-160",
+   "amount": 8000.0,
+   "remaining": 8000.0,
+   "currency": "USD",
+   "status": "OPEN"
+  },
+  {
+   "po_number": "PO-450119",
+   "vendor_id": "V-1020",
+   "vendor_name": "Granite Facility Services",
+   "cost_center": "CC-110",
+   "amount": 60000.0,
+   "remaining": 60000.0,
+   "currency": "USD",
+   "status": "OPEN"
+  },
+  {
+   "po_number": "PO-450120",
+   "vendor_id": "V-1021",
+   "vendor_name": "Lumen Print & Signage",
+   "cost_center": "CC-150",
+   "amount": 18500.0,
+   "remaining": 18500.0,
+   "currency": "USD",
+   "status": "OPEN"
+  },
+  {
+   "po_number": "PO-450121",
+   "vendor_id": "V-1022",
+   "vendor_name": "Orbit Telecom Solutions",
+   "cost_center": "CC-180",
+   "amount": 4500.0,
+   "remaining": 4500.0,
+   "currency": "USD",
+   "status": "OPEN"
+  },
+  {
+   "po_number": "PO-450122",
+   "vendor_id": "V-1023",
+   "vendor_name": "Vertex Machining GmbH",
+   "cost_center": "CC-180",
+   "amount": 4500.0,
+   "remaining": 4500.0,
+   "currency": "USD",
+   "status": "OPEN"
+  },
+  {
+   "po_number": "PO-450123",
+   "vendor_id": "V-1024",
+   "vendor_name": "Evergreen Waste Solutions",
+   "cost_center": "CC-150",
+   "amount": 32000.0,
+   "remaining": 32000.0,
+   "currency": "USD",
+   "status": "OPEN"
+  },
+  {
+   "po_number": "PO-450124",
+   "vendor_id": "V-1025",
+   "vendor_name": "Polaris Lab Supplies",
+   "cost_center": "CC-140",
+   "amount": 60000.0,
+   "remaining": 30000.0,
+   "currency": "USD",
+   "status": "OPEN"
+  },
+  {
+   "po_number": "PO-450125",
+   "vendor_id": "V-1026",
+   "vendor_name": "Redwood Staffing Partners",
+   "cost_center": "CC-180",
+   "amount": 24000.0,
+   "remaining": 24000.0,
+   "currency": "USD",
+   "status": "OPEN"
+  },
+  {
+   "po_number": "PO-450126",
+   "vendor_id": "V-1027",
+   "vendor_name": "Sterling Translation Services",
+   "cost_center": "CC-120",
+   "amount": 12000.0,
+   "remaining": 6000.0,
+   "currency": "USD",
+   "status": "OPEN"
+  },
+  {
+   "po_number": "PO-450127",
+   "vendor_id": "V-1028",
+   "vendor_name": "Atlas Forklift Rental",
+   "cost_center": "CC-160",
+   "amount": 45000.0,
+   "remaining": 22500.0,
+   "currency": "USD",
+   "status": "OPEN"
+  },
+  {
+   "po_number": "PO-450128",
+   "vendor_id": "V-1029",
+   "vendor_name": "Quantum Sensors GmbH",
+   "cost_center": "CC-170",
+   "amount": 8000.0,
+   "remaining": 8000.0,
+   "currency": "USD",
+   "status": "OPEN"
+  },
+  {
+   "po_number": "PO-450129",
+   "vendor_id": "V-1030",
+   "vendor_name": "Nordic Bearings AB",
+   "cost_center": "CC-150",
+   "amount": 8000.0,
+   "remaining": 8000.0,
+   "currency": "USD",
+   "status": "OPEN"
+  },
+  {
+   "po_number": "PO-450130",
+   "vendor_id": "V-1031",
+   "vendor_name": "Sakura Precision KK",
+   "cost_center": "CC-160",
+   "amount": 8000.0,
+   "remaining": 8000.0,
+   "currency": "USD",
+   "status": "OPEN"
+  },
+  {
+   "po_number": "PO-450131",
+   "vendor_id": "V-1032",
+   "vendor_name": "Maple Leaf Hydraulics Inc.",
+   "cost_center": "CC-130",
+   "amount": 12000.0,
+   "remaining": 9000.0,
+   "currency": "USD",
+   "status": "OPEN"
+  },
+  {
+   "po_number": "PO-450132",
+   "vendor_id": "V-1033",
+   "vendor_name": "Thames Engineering Ltd",
+   "cost_center": "CC-120",
+   "amount": 60000.0,
+   "remaining": 60000.0,
+   "currency": "USD",
+   "status": "OPEN"
+  },
+  {
+   "po_number": "PO-450133",
+   "vendor_id": "V-1034",
+   "vendor_name": "Rhine Automation GmbH",
+   "cost_center": "CC-130",
+   "amount": 45000.0,
+   "remaining": 22500.0,
+   "currency": "USD",
+   "status": "CLOSED"
+  },
+  {
+   "po_number": "PO-450134",
+   "vendor_id": "V-1035",
+   "vendor_name": "Brightpath Training Ltd",
+   "cost_center": "CC-170",
+   "amount": 18500.0,
+   "remaining": 18500.0,
+   "currency": "USD",
+   "status": "OPEN"
+  },
+  {
+   "po_number": "PO-450135",
+   "vendor_id": "V-1001",
+   "vendor_name": "Fabrikam Industrial Supply Inc.",
+   "cost_center": "CC-170",
+   "amount": 45000.0,
+   "remaining": 33750.0,
+   "currency": "USD",
+   "status": "OPEN"
+  },
+  {
+   "po_number": "PO-450136",
+   "vendor_id": "V-1002",
+   "vendor_name": "Northwind Logistics LLC",
+   "cost_center": "CC-160",
+   "amount": 18500.0,
+   "remaining": 13875.0,
+   "currency": "USD",
+   "status": "OPEN"
+  },
+  {
+   "po_number": "PO-450137",
+   "vendor_id": "V-1003",
+   "vendor_name": "Adatum Analytics Ltd",
+   "cost_center": "CC-110",
+   "amount": 8000.0,
+   "remaining": 6000.0,
+   "currency": "USD",
+   "status": "OPEN"
+  },
+  {
+   "po_number": "PO-450138",
+   "vendor_id": "V-1004",
+   "vendor_name": "Litware Software GmbH",
+   "cost_center": "CC-180",
+   "amount": 32000.0,
+   "remaining": 16000.0,
+   "currency": "USD",
+   "status": "OPEN"
+  },
+  {
+   "po_number": "PO-450139",
+   "vendor_id": "V-1005",
+   "vendor_name": "Tailspin Packaging Co.",
+   "cost_center": "CC-160",
+   "amount": 4500.0,
+   "remaining": 2250.0,
+   "currency": "USD",
+   "status": "OPEN"
+  },
+  {
+   "po_number": "PO-450140",
+   "vendor_id": "V-1006",
+   "vendor_name": "Proseware Inc.",
+   "cost_center": "CC-120",
+   "amount": 24000.0,
+   "remaining": 24000.0,
+   "currency": "USD",
+   "status": "OPEN"
+  },
+  {
+   "po_number": "PO-450141",
+   "vendor_id": "V-1007",
+   "vendor_name": "Wide World Importers",
+   "cost_center": "CC-120",
+   "amount": 18500.0,
+   "remaining": 18500.0,
+   "currency": "USD",
+   "status": "OPEN"
+  },
+  {
+   "po_number": "PO-450142",
+   "vendor_id": "V-1008",
+   "vendor_name": "Woodgrove Consulting Group",
+   "cost_center": "CC-110",
+   "amount": 24000.0,
+   "remaining": 18000.0,
+   "currency": "USD",
+   "status": "OPEN"
+  },
+  {
+   "po_number": "PO-450143",
+   "vendor_id": "V-1009",
+   "vendor_name": "Blue Yonder Freight Ltd",
+   "cost_center": "CC-130",
+   "amount": 12000.0,
+   "remaining": 9000.0,
+   "currency": "USD",
+   "status": "OPEN"
+  },
+  {
+   "po_number": "PO-450144",
+   "vendor_id": "V-1010",
+   "vendor_name": "Coho Components Corp.",
+   "cost_center": "CC-170",
+   "amount": 45000.0,
+   "remaining": 33750.0,
+   "currency": "USD",
+   "status": "OPEN"
+  },
+  {
+   "po_number": "PO-450145",
+   "vendor_id": "V-1011",
+   "vendor_name": "Meridian Steel Works",
+   "cost_center": "CC-160",
+   "amount": 12000.0,
+   "remaining": 6000.0,
+   "currency": "USD",
+   "status": "OPEN"
+  },
+  {
+   "po_number": "PO-450146",
+   "vendor_id": "V-1012",
+   "vendor_name": "Harbor Point Electrical",
+   "cost_center": "CC-110",
+   "amount": 8000.0,
+   "remaining": 6000.0,
+   "currency": "USD",
+   "status": "OPEN"
+  },
+  {
+   "po_number": "PO-450147",
+   "vendor_id": "V-1013",
+   "vendor_name": "Summit Safety Gear LLC",
+   "cost_center": "CC-120",
+   "amount": 12000.0,
+   "remaining": 6000.0,
+   "currency": "USD",
+   "status": "OPEN"
+  },
+  {
+   "po_number": "PO-450148",
+   "vendor_id": "V-1014",
+   "vendor_name": "Keystone Calibration Services",
+   "cost_center": "CC-120",
+   "amount": 24000.0,
+   "remaining": 24000.0,
+   "currency": "USD",
+   "status": "OPEN"
+  },
+  {
+   "po_number": "PO-450149",
+   "vendor_id": "V-1015",
+   "vendor_name": "Bluewater Chemicals Inc.",
+   "cost_center": "CC-140",
+   "amount": 24000.0,
+   "remaining": 24000.0,
+   "currency": "USD",
+   "status": "OPEN"
+  },
+  {
+   "po_number": "PO-450150",
+   "vendor_id": "V-1016",
+   "vendor_name": "Cedar Ridge IT Services",
+   "cost_center": "CC-120",
+   "amount": 8000.0,
+   "remaining": 6000.0,
+   "currency": "USD",
+   "status": "CLOSED"
+  },
+  {
+   "po_number": "PO-450151",
+   "vendor_id": "V-1017",
+   "vendor_name": "Ironclad Fasteners Inc.",
+   "cost_center": "CC-160",
+   "amount": 60000.0,
+   "remaining": 60000.0,
+   "currency": "USD",
+   "status": "OPEN"
+  },
+  {
+   "po_number": "PO-450152",
+   "vendor_id": "V-1018",
+   "vendor_name": "Pinnacle Office Supplies",
+   "cost_center": "CC-130",
+   "amount": 45000.0,
+   "remaining": 33750.0,
+   "currency": "USD",
+   "status": "OPEN"
+  },
+  {
+   "po_number": "PO-450153",
+   "vendor_id": "V-1019",
+   "vendor_name": "Silverline Cloud Hosting",
+   "cost_center": "CC-120",
+   "amount": 4500.0,
+   "remaining": 4500.0,
+   "currency": "USD",
+   "status": "OPEN"
+  },
+  {
+   "po_number": "PO-450154",
+   "vendor_id": "V-1020",
+   "vendor_name": "Granite Facility Services",
+   "cost_center": "CC-110",
+   "amount": 12000.0,
+   "remaining": 9000.0,
+   "currency": "USD",
+   "status": "OPEN"
+  },
+  {
+   "po_number": "PO-450155",
+   "vendor_id": "V-1021",
+   "vendor_name": "Lumen Print & Signage",
+   "cost_center": "CC-150",
+   "amount": 12000.0,
+   "remaining": 12000.0,
+   "currency": "USD",
+   "status": "OPEN"
+  },
+  {
+   "po_number": "PO-450156",
+   "vendor_id": "V-1022",
+   "vendor_name": "Orbit Telecom Solutions",
+   "cost_center": "CC-150",
+   "amount": 24000.0,
+   "remaining": 24000.0,
+   "currency": "USD",
+   "status": "OPEN"
+  },
+  {
+   "po_number": "PO-450157",
+   "vendor_id": "V-1023",
+   "vendor_name": "Vertex Machining GmbH",
+   "cost_center": "CC-150",
+   "amount": 60000.0,
+   "remaining": 60000.0,
+   "currency": "USD",
+   "status": "OPEN"
+  },
+  {
+   "po_number": "PO-450158",
+   "vendor_id": "V-1024",
+   "vendor_name": "Evergreen Waste Solutions",
+   "cost_center": "CC-150",
+   "amount": 32000.0,
+   "remaining": 32000.0,
+   "currency": "USD",
+   "status": "OPEN"
+  },
+  {
+   "po_number": "PO-450159",
+   "vendor_id": "V-1025",
+   "vendor_name": "Polaris Lab Supplies",
+   "cost_center": "CC-110",
+   "amount": 4500.0,
+   "remaining": 4500.0,
+   "currency": "USD",
+   "status": "OPEN"
+  },
+  {
+   "po_number": "PO-450160",
+   "vendor_id": "V-1026",
+   "vendor_name": "Redwood Staffing Partners",
+   "cost_center": "CC-140",
+   "amount": 18500.0,
+   "remaining": 9250.0,
+   "currency": "USD",
+   "status": "OPEN"
+  },
+  {
+   "po_number": "PO-450161",
+   "vendor_id": "V-1027",
+   "vendor_name": "Sterling Translation Services",
+   "cost_center": "CC-170",
+   "amount": 60000.0,
+   "remaining": 60000.0,
+   "currency": "USD",
+   "status": "OPEN"
+  },
+  {
+   "po_number": "PO-450162",
+   "vendor_id": "V-1028",
+   "vendor_name": "Atlas Forklift Rental",
+   "cost_center": "CC-150",
+   "amount": 60000.0,
+   "remaining": 30000.0,
+   "currency": "USD",
+   "status": "OPEN"
+  },
+  {
+   "po_number": "PO-450163",
+   "vendor_id": "V-1029",
+   "vendor_name": "Quantum Sensors GmbH",
+   "cost_center": "CC-160",
+   "amount": 18500.0,
+   "remaining": 18500.0,
+   "currency": "USD",
+   "status": "OPEN"
+  },
+  {
+   "po_number": "PO-450164",
+   "vendor_id": "V-1030",
+   "vendor_name": "Nordic Bearings AB",
+   "cost_center": "CC-170",
+   "amount": 18500.0,
+   "remaining": 18500.0,
+   "currency": "USD",
+   "status": "OPEN"
+  },
+  {
+   "po_number": "PO-450165",
+   "vendor_id": "V-1031",
+   "vendor_name": "Sakura Precision KK",
+   "cost_center": "CC-130",
+   "amount": 32000.0,
+   "remaining": 32000.0,
+   "currency": "USD",
+   "status": "OPEN"
+  },
+  {
+   "po_number": "PO-450166",
+   "vendor_id": "V-1032",
+   "vendor_name": "Maple Leaf Hydraulics Inc.",
+   "cost_center": "CC-150",
+   "amount": 4500.0,
+   "remaining": 4500.0,
+   "currency": "USD",
+   "status": "OPEN"
+  },
+  {
+   "po_number": "PO-450167",
+   "vendor_id": "V-1033",
+   "vendor_name": "Thames Engineering Ltd",
+   "cost_center": "CC-110",
+   "amount": 45000.0,
+   "remaining": 45000.0,
+   "currency": "USD",
+   "status": "CLOSED"
+  },
+  {
+   "po_number": "PO-450168",
+   "vendor_id": "V-1034",
+   "vendor_name": "Rhine Automation GmbH",
+   "cost_center": "CC-150",
+   "amount": 8000.0,
+   "remaining": 4000.0,
+   "currency": "USD",
+   "status": "OPEN"
+  },
+  {
+   "po_number": "PO-450169",
+   "vendor_id": "V-1035",
+   "vendor_name": "Brightpath Training Ltd",
+   "cost_center": "CC-110",
+   "amount": 18500.0,
+   "remaining": 13875.0,
+   "currency": "USD",
+   "status": "OPEN"
+  }
+ ],
+ "paid_invoices": [
+  {
+   "vendor_id": "V-1030",
+   "vendor_name": "Nordic Bearings AB",
+   "invoice_number": "NOR-34294",
+   "amount": 1590.0,
+   "paid_date": "2026-03-24"
+  },
+  {
+   "vendor_id": "V-1001",
+   "vendor_name": "Fabrikam Industrial Supply Inc.",
+   "invoice_number": "FAB-44503",
+   "amount": 16932.0,
+   "paid_date": "2026-03-27"
+  },
+  {
+   "vendor_id": "V-1021",
+   "vendor_name": "Lumen Print & Signage",
+   "invoice_number": "LUM-42040",
+   "amount": 582.0,
+   "paid_date": "2026-03-16"
+  },
+  {
+   "vendor_id": "V-1023",
+   "vendor_name": "Vertex Machining GmbH",
+   "invoice_number": "VER-33980",
+   "amount": 5035.0,
+   "paid_date": "2026-03-22"
+  },
+  {
+   "vendor_id": "V-1006",
+   "vendor_name": "Proseware Inc.",
+   "invoice_number": "PRO-72212",
+   "amount": 2584.0,
+   "paid_date": "2026-05-16"
+  },
+  {
+   "vendor_id": "V-1016",
+   "vendor_name": "Cedar Ridge IT Services",
+   "invoice_number": "CED-76156",
+   "amount": 5162.0,
+   "paid_date": "2026-01-18"
+  },
+  {
+   "vendor_id": "V-1006",
+   "vendor_name": "Proseware Inc.",
+   "invoice_number": "PRO-28856",
+   "amount": 3572.0,
+   "paid_date": "2026-05-11"
+  },
+  {
+   "vendor_id": "V-1026",
+   "vendor_name": "Redwood Staffing Partners",
+   "invoice_number": "RED-12948",
+   "amount": 14818.0,
+   "paid_date": "2026-03-17"
+  },
+  {
+   "vendor_id": "V-1006",
+   "vendor_name": "Proseware Inc.",
+   "invoice_number": "PRO-86753",
+   "amount": 4635.0,
+   "paid_date": "2026-02-22"
+  },
+  {
+   "vendor_id": "V-1021",
+   "vendor_name": "Lumen Print & Signage",
+   "invoice_number": "LUM-74774",
+   "amount": 9897.0,
+   "paid_date": "2026-03-14"
+  },
+  {
+   "vendor_id": "V-1003",
+   "vendor_name": "Adatum Analytics Ltd",
+   "invoice_number": "ADA-77237",
+   "amount": 3816.0,
+   "paid_date": "2026-05-14"
+  },
+  {
+   "vendor_id": "V-1034",
+   "vendor_name": "Rhine Automation GmbH",
+   "invoice_number": "RHI-76108",
+   "amount": 23627.0,
+   "paid_date": "2026-01-28"
+  },
+  {
+   "vendor_id": "V-1015",
+   "vendor_name": "Bluewater Chemicals Inc.",
+   "invoice_number": "BLU-21153",
+   "amount": 555.0,
+   "paid_date": "2026-01-14"
+  },
+  {
+   "vendor_id": "V-1024",
+   "vendor_name": "Evergreen Waste Solutions",
+   "invoice_number": "EVE-23751",
+   "amount": 17341.0,
+   "paid_date": "2026-04-27"
+  },
+  {
+   "vendor_id": "V-1004",
+   "vendor_name": "Litware Software GmbH",
+   "invoice_number": "LIT-92282",
+   "amount": 454.0,
+   "paid_date": "2026-05-17"
+  },
+  {
+   "vendor_id": "V-1032",
+   "vendor_name": "Maple Leaf Hydraulics Inc.",
+   "invoice_number": "MAP-44575",
+   "amount": 5108.0,
+   "paid_date": "2026-04-12"
+  },
+  {
+   "vendor_id": "V-1033",
+   "vendor_name": "Thames Engineering Ltd",
+   "invoice_number": "THA-80149",
+   "amount": 1053.0,
+   "paid_date": "2026-05-12"
+  },
+  {
+   "vendor_id": "V-1031",
+   "vendor_name": "Sakura Precision KK",
+   "invoice_number": "SAK-43055",
+   "amount": 7439.0,
+   "paid_date": "2026-03-17"
+  },
+  {
+   "vendor_id": "V-1014",
+   "vendor_name": "Keystone Calibration Services",
+   "invoice_number": "KEY-40243",
+   "amount": 4071.0,
+   "paid_date": "2026-04-22"
+  },
+  {
+   "vendor_id": "V-1005",
+   "vendor_name": "Tailspin Packaging Co.",
+   "invoice_number": "TAI-72784",
+   "amount": 27403.0,
+   "paid_date": "2026-03-11"
+  },
+  {
+   "vendor_id": "V-1013",
+   "vendor_name": "Summit Safety Gear LLC",
+   "invoice_number": "SUM-20154",
+   "amount": 1507.0,
+   "paid_date": "2026-03-18"
+  },
+  {
+   "vendor_id": "V-1020",
+   "vendor_name": "Granite Facility Services",
+   "invoice_number": "GRA-91415",
+   "amount": 23604.0,
+   "paid_date": "2026-02-10"
+  },
+  {
+   "vendor_id": "V-1031",
+   "vendor_name": "Sakura Precision KK",
+   "invoice_number": "SAK-17950",
+   "amount": 4279.0,
+   "paid_date": "2026-03-13"
+  },
+  {
+   "vendor_id": "V-1014",
+   "vendor_name": "Keystone Calibration Services",
+   "invoice_number": "KEY-98566",
+   "amount": 21043.0,
+   "paid_date": "2026-03-26"
+  },
+  {
+   "vendor_id": "V-1019",
+   "vendor_name": "Silverline Cloud Hosting",
+   "invoice_number": "SIL-70904",
+   "amount": 4116.0,
+   "paid_date": "2026-04-13"
+  },
+  {
+   "vendor_id": "V-1013",
+   "vendor_name": "Summit Safety Gear LLC",
+   "invoice_number": "SUM-50851",
+   "amount": 7813.0,
+   "paid_date": "2026-04-10"
+  },
+  {
+   "vendor_id": "V-1019",
+   "vendor_name": "Silverline Cloud Hosting",
+   "invoice_number": "SIL-70158",
+   "amount": 926.0,
+   "paid_date": "2026-05-24"
+  },
+  {
+   "vendor_id": "V-1018",
+   "vendor_name": "Pinnacle Office Supplies",
+   "invoice_number": "PIN-60704",
+   "amount": 11875.0,
+   "paid_date": "2026-02-12"
+  },
+  {
+   "vendor_id": "V-1006",
+   "vendor_name": "Proseware Inc.",
+   "invoice_number": "PRO-28578",
+   "amount": 4593.0,
+   "paid_date": "2026-03-21"
+  },
+  {
+   "vendor_id": "V-1009",
+   "vendor_name": "Blue Yonder Freight Ltd",
+   "invoice_number": "BLU-89084",
+   "amount": 25698.0,
+   "paid_date": "2026-05-18"
+  },
+  {
+   "vendor_id": "V-1008",
+   "vendor_name": "Woodgrove Consulting Group",
+   "invoice_number": "WOO-57865",
+   "amount": 2195.0,
+   "paid_date": "2026-04-25"
+  },
+  {
+   "vendor_id": "V-1026",
+   "vendor_name": "Redwood Staffing Partners",
+   "invoice_number": "RED-13255",
+   "amount": 10212.0,
+   "paid_date": "2026-01-25"
+  },
+  {
+   "vendor_id": "V-1029",
+   "vendor_name": "Quantum Sensors GmbH",
+   "invoice_number": "QUA-63139",
+   "amount": 2773.0,
+   "paid_date": "2026-02-23"
+  },
+  {
+   "vendor_id": "V-1023",
+   "vendor_name": "Vertex Machining GmbH",
+   "invoice_number": "VER-59296",
+   "amount": 15357.0,
+   "paid_date": "2026-01-20"
+  },
+  {
+   "vendor_id": "V-1001",
+   "vendor_name": "Fabrikam Industrial Supply Inc.",
+   "invoice_number": "FAB-52539",
+   "amount": 3071.0,
+   "paid_date": "2026-04-13"
+  },
+  {
+   "vendor_id": "V-1013",
+   "vendor_name": "Summit Safety Gear LLC",
+   "invoice_number": "SUM-11536",
+   "amount": 29245.0,
+   "paid_date": "2026-03-18"
+  },
+  {
+   "vendor_id": "V-1024",
+   "vendor_name": "Evergreen Waste Solutions",
+   "invoice_number": "EVE-18516",
+   "amount": 3518.0,
+   "paid_date": "2026-04-28"
+  },
+  {
+   "vendor_id": "V-1005",
+   "vendor_name": "Tailspin Packaging Co.",
+   "invoice_number": "TAI-57278",
+   "amount": 19026.0,
+   "paid_date": "2026-03-11"
+  },
+  {
+   "vendor_id": "V-1018",
+   "vendor_name": "Pinnacle Office Supplies",
+   "invoice_number": "PIN-23331",
+   "amount": 722.0,
+   "paid_date": "2026-03-14"
+  },
+  {
+   "vendor_id": "V-1016",
+   "vendor_name": "Cedar Ridge IT Services",
+   "invoice_number": "CED-44829",
+   "amount": 19294.0,
+   "paid_date": "2026-05-20"
+  },
+  {
+   "vendor_id": "V-1013",
+   "vendor_name": "Summit Safety Gear LLC",
+   "invoice_number": "SUM-58935",
+   "amount": 3804.0,
+   "paid_date": "2026-01-22"
+  },
+  {
+   "vendor_id": "V-1014",
+   "vendor_name": "Keystone Calibration Services",
+   "invoice_number": "KEY-20561",
+   "amount": 6621.0,
+   "paid_date": "2026-04-24"
+  },
+  {
+   "vendor_id": "V-1009",
+   "vendor_name": "Blue Yonder Freight Ltd",
+   "invoice_number": "BLU-94474",
+   "amount": 2644.0,
+   "paid_date": "2026-04-11"
+  },
+  {
+   "vendor_id": "V-1009",
+   "vendor_name": "Blue Yonder Freight Ltd",
+   "invoice_number": "BLU-32382",
+   "amount": 20472.0,
+   "paid_date": "2026-04-20"
+  },
+  {
+   "vendor_id": "V-1019",
+   "vendor_name": "Silverline Cloud Hosting",
+   "invoice_number": "SIL-49029",
+   "amount": 2395.0,
+   "paid_date": "2026-03-22"
+  },
+  {
+   "vendor_id": "V-1016",
+   "vendor_name": "Cedar Ridge IT Services",
+   "invoice_number": "CED-49431",
+   "amount": 20832.0,
+   "paid_date": "2026-05-22"
+  },
+  {
+   "vendor_id": "V-1008",
+   "vendor_name": "Woodgrove Consulting Group",
+   "invoice_number": "WOO-31932",
+   "amount": 1624.0,
+   "paid_date": "2026-01-16"
+  },
+  {
+   "vendor_id": "V-1033",
+   "vendor_name": "Thames Engineering Ltd",
+   "invoice_number": "THA-75152",
+   "amount": 23035.0,
+   "paid_date": "2026-02-24"
+  },
+  {
+   "vendor_id": "V-1022",
+   "vendor_name": "Orbit Telecom Solutions",
+   "invoice_number": "ORB-68977",
+   "amount": 3801.0,
+   "paid_date": "2026-02-27"
+  },
+  {
+   "vendor_id": "V-1013",
+   "vendor_name": "Summit Safety Gear LLC",
+   "invoice_number": "SUM-41992",
+   "amount": 7972.0,
+   "paid_date": "2026-02-20"
+  },
+  {
+   "vendor_id": "V-1006",
+   "vendor_name": "Proseware Inc.",
+   "invoice_number": "PRO-51849",
+   "amount": 2258.0,
+   "paid_date": "2026-03-18"
+  },
+  {
+   "vendor_id": "V-1013",
+   "vendor_name": "Summit Safety Gear LLC",
+   "invoice_number": "SUM-12632",
+   "amount": 29564.0,
+   "paid_date": "2026-04-22"
+  },
+  {
+   "vendor_id": "V-1027",
+   "vendor_name": "Sterling Translation Services",
+   "invoice_number": "STE-78703",
+   "amount": 2020.0,
+   "paid_date": "2026-04-18"
+  },
+  {
+   "vendor_id": "V-1022",
+   "vendor_name": "Orbit Telecom Solutions",
+   "invoice_number": "ORB-18134",
+   "amount": 21323.0,
+   "paid_date": "2026-03-28"
+  },
+  {
+   "vendor_id": "V-1024",
+   "vendor_name": "Evergreen Waste Solutions",
+   "invoice_number": "EVE-26498",
+   "amount": 4423.0,
+   "paid_date": "2026-05-16"
+  },
+  {
+   "vendor_id": "V-1006",
+   "vendor_name": "Proseware Inc.",
+   "invoice_number": "PRO-45523",
+   "amount": 13141.0,
+   "paid_date": "2026-04-22"
+  },
+  {
+   "vendor_id": "V-1029",
+   "vendor_name": "Quantum Sensors GmbH",
+   "invoice_number": "QUA-66601",
+   "amount": 2856.0,
+   "paid_date": "2026-01-14"
+  },
+  {
+   "vendor_id": "V-1003",
+   "vendor_name": "Adatum Analytics Ltd",
+   "invoice_number": "ADA-65731",
+   "amount": 28249.0,
+   "paid_date": "2026-04-28"
+  },
+  {
+   "vendor_id": "V-1032",
+   "vendor_name": "Maple Leaf Hydraulics Inc.",
+   "invoice_number": "MAP-10023",
+   "amount": 899.0,
+   "paid_date": "2026-04-26"
+  },
+  {
+   "vendor_id": "V-1030",
+   "vendor_name": "Nordic Bearings AB",
+   "invoice_number": "NOR-68844",
+   "amount": 13141.0,
+   "paid_date": "2026-01-17"
+  }
+ ],
+ "contracts": [
+  {
+   "contract_id": "C-2023-101",
+   "vendor_id": "V-1001",
+   "vendor_name": "Fabrikam Industrial Supply Inc.",
+   "description": "Managed services agreement",
+   "annual_value": 36000.0,
+   "currency": "USD",
+   "end_date": "2026-11-13"
+  },
+  {
+   "contract_id": "C-2023-102",
+   "vendor_id": "V-1002",
+   "vendor_name": "Northwind Logistics LLC",
+   "description": "Calibration services",
+   "annual_value": 96000.0,
+   "currency": "USD",
+   "end_date": "2026-07-27"
+  },
+  {
+   "contract_id": "C-2023-103",
+   "vendor_id": "V-1003",
+   "vendor_name": "Adatum Analytics Ltd",
+   "description": "Annual maintenance & support",
+   "annual_value": 18000.0,
+   "currency": "USD",
+   "end_date": "2026-08-17"
+  },
+  {
+   "contract_id": "C-2023-104",
+   "vendor_id": "V-1004",
+   "vendor_name": "Litware Software GmbH",
+   "description": "Facilities services contract",
+   "annual_value": 18000.0,
+   "currency": "USD",
+   "end_date": "2026-12-19"
+  },
+  {
+   "contract_id": "C-2023-105",
+   "vendor_id": "V-1005",
+   "vendor_name": "Tailspin Packaging Co.",
+   "description": "Managed services agreement",
+   "annual_value": 60000.0,
+   "currency": "USD",
+   "end_date": "2026-11-23"
+  },
+  {
+   "contract_id": "C-2023-106",
+   "vendor_id": "V-1006",
+   "vendor_name": "Proseware Inc.",
+   "description": "Calibration services",
+   "annual_value": 24000.0,
+   "currency": "USD",
+   "end_date": "2026-07-12"
+  },
+  {
+   "contract_id": "C-2023-107",
+   "vendor_id": "V-1007",
+   "vendor_name": "Wide World Importers",
+   "description": "Supply framework agreement",
+   "annual_value": 48000.0,
+   "currency": "USD",
+   "end_date": "2026-10-18"
+  },
+  {
+   "contract_id": "C-2023-108",
+   "vendor_id": "V-1008",
+   "vendor_name": "Woodgrove Consulting Group",
+   "description": "Managed services agreement",
+   "annual_value": 18000.0,
+   "currency": "USD",
+   "end_date": "2026-07-27"
+  },
+  {
+   "contract_id": "C-2023-109",
+   "vendor_id": "V-1009",
+   "vendor_name": "Blue Yonder Freight Ltd",
+   "description": "Supply framework agreement",
+   "annual_value": 96000.0,
+   "currency": "USD",
+   "end_date": "2026-09-20"
+  },
+  {
+   "contract_id": "C-2023-110",
+   "vendor_id": "V-1010",
+   "vendor_name": "Coho Components Corp.",
+   "description": "Calibration services",
+   "annual_value": 48000.0,
+   "currency": "USD",
+   "end_date": "2026-10-26"
+  },
+  {
+   "contract_id": "C-2023-111",
+   "vendor_id": "V-1011",
+   "vendor_name": "Meridian Steel Works",
+   "description": "Managed services agreement",
+   "annual_value": 48000.0,
+   "currency": "USD",
+   "end_date": "2026-07-23"
+  },
+  {
+   "contract_id": "C-2023-112",
+   "vendor_id": "V-1012",
+   "vendor_name": "Harbor Point Electrical",
+   "description": "Calibration services",
+   "annual_value": 60000.0,
+   "currency": "USD",
+   "end_date": "2026-07-10"
+  },
+  {
+   "contract_id": "C-2023-113",
+   "vendor_id": "V-1013",
+   "vendor_name": "Summit Safety Gear LLC",
+   "description": "Managed services agreement",
+   "annual_value": 96000.0,
+   "currency": "USD",
+   "end_date": "2026-12-23"
+  },
+  {
+   "contract_id": "C-2023-114",
+   "vendor_id": "V-1014",
+   "vendor_name": "Keystone Calibration Services",
+   "description": "Annual maintenance & support",
+   "annual_value": 60000.0,
+   "currency": "USD",
+   "end_date": "2026-08-23"
+  },
+  {
+   "contract_id": "C-2023-115",
+   "vendor_id": "V-1015",
+   "vendor_name": "Bluewater Chemicals Inc.",
+   "description": "Supply framework agreement",
+   "annual_value": 48000.0,
+   "currency": "USD",
+   "end_date": "2026-10-11"
+  },
+  {
+   "contract_id": "C-2023-116",
+   "vendor_id": "V-1016",
+   "vendor_name": "Cedar Ridge IT Services",
+   "description": "Calibration services",
+   "annual_value": 72000.0,
+   "currency": "USD",
+   "end_date": "2026-12-23"
+  },
+  {
+   "contract_id": "C-2023-117",
+   "vendor_id": "V-1017",
+   "vendor_name": "Ironclad Fasteners Inc.",
+   "description": "Supply framework agreement",
+   "annual_value": 85000.0,
+   "currency": "USD",
+   "end_date": "2026-08-10"
+  },
+  {
+   "contract_id": "C-2023-118",
+   "vendor_id": "V-1018",
+   "vendor_name": "Pinnacle Office Supplies",
+   "description": "Supply framework agreement",
+   "annual_value": 24000.0,
+   "currency": "USD",
+   "end_date": "2026-08-25"
+  },
+  {
+   "contract_id": "C-2023-119",
+   "vendor_id": "V-1019",
+   "vendor_name": "Silverline Cloud Hosting",
+   "description": "Managed services agreement",
+   "annual_value": 60000.0,
+   "currency": "USD",
+   "end_date": "2026-08-17"
+  },
+  {
+   "contract_id": "C-2023-120",
+   "vendor_id": "V-1020",
+   "vendor_name": "Granite Facility Services",
+   "description": "SaaS subscription",
+   "annual_value": 48000.0,
+   "currency": "USD",
+   "end_date": "2026-09-19"
+  },
+  {
+   "contract_id": "C-2023-121",
+   "vendor_id": "V-1021",
+   "vendor_name": "Lumen Print & Signage",
+   "description": "Annual maintenance & support",
+   "annual_value": 96000.0,
+   "currency": "USD",
+   "end_date": "2026-11-15"
+  },
+  {
+   "contract_id": "C-2023-122",
+   "vendor_id": "V-1022",
+   "vendor_name": "Orbit Telecom Solutions",
+   "description": "Managed services agreement",
+   "annual_value": 96000.0,
+   "currency": "USD",
+   "end_date": "2026-10-11"
+  },
+  {
+   "contract_id": "C-2023-123",
+   "vendor_id": "V-1023",
+   "vendor_name": "Vertex Machining GmbH",
+   "description": "Facilities services contract",
+   "annual_value": 36000.0,
+   "currency": "USD",
+   "end_date": "2026-10-11"
+  },
+  {
+   "contract_id": "C-2023-124",
+   "vendor_id": "V-1024",
+   "vendor_name": "Evergreen Waste Solutions",
+   "description": "Managed services agreement",
+   "annual_value": 18000.0,
+   "currency": "USD",
+   "end_date": "2026-11-14"
+  },
+  {
+   "contract_id": "C-2023-125",
+   "vendor_id": "V-1025",
+   "vendor_name": "Polaris Lab Supplies",
+   "description": "SaaS subscription",
+   "annual_value": 18000.0,
+   "currency": "USD",
+   "end_date": "2026-12-11"
+  },
+  {
+   "contract_id": "C-2023-126",
+   "vendor_id": "V-1026",
+   "vendor_name": "Redwood Staffing Partners",
+   "description": "Managed services agreement",
+   "annual_value": 85000.0,
+   "currency": "USD",
+   "end_date": "2026-10-20"
+  },
+  {
+   "contract_id": "C-2023-127",
+   "vendor_id": "V-1027",
+   "vendor_name": "Sterling Translation Services",
+   "description": "Calibration services",
+   "annual_value": 24000.0,
+   "currency": "USD",
+   "end_date": "2026-07-15"
+  },
+  {
+   "contract_id": "C-2023-128",
+   "vendor_id": "V-1028",
+   "vendor_name": "Atlas Forklift Rental",
+   "description": "Supply framework agreement",
+   "annual_value": 48000.0,
+   "currency": "USD",
+   "end_date": "2026-08-26"
+  },
+  {
+   "contract_id": "C-2023-129",
+   "vendor_id": "V-1029",
+   "vendor_name": "Quantum Sensors GmbH",
+   "description": "Calibration services",
+   "annual_value": 96000.0,
+   "currency": "USD",
+   "end_date": "2026-07-19"
+  },
+  {
+   "contract_id": "C-2023-130",
+   "vendor_id": "V-1030",
+   "vendor_name": "Nordic Bearings AB",
+   "description": "Calibration services",
+   "annual_value": 85000.0,
+   "currency": "USD",
+   "end_date": "2026-09-20"
+  },
+  {
+   "contract_id": "C-2023-131",
+   "vendor_id": "V-1031",
+   "vendor_name": "Sakura Precision KK",
+   "description": "SaaS subscription",
+   "annual_value": 36000.0,
+   "currency": "USD",
+   "end_date": "2026-07-10"
+  },
+  {
+   "contract_id": "C-2023-132",
+   "vendor_id": "V-1032",
+   "vendor_name": "Maple Leaf Hydraulics Inc.",
+   "description": "Annual maintenance & support",
+   "annual_value": 60000.0,
+   "currency": "USD",
+   "end_date": "2026-07-21"
+  },
+  {
+   "contract_id": "C-2023-133",
+   "vendor_id": "V-1033",
+   "vendor_name": "Thames Engineering Ltd",
+   "description": "SaaS subscription",
+   "annual_value": 24000.0,
+   "currency": "USD",
+   "end_date": "2026-11-16"
+  },
+  {
+   "contract_id": "C-2023-134",
+   "vendor_id": "V-1034",
+   "vendor_name": "Rhine Automation GmbH",
+   "description": "SaaS subscription",
+   "annual_value": 72000.0,
+   "currency": "USD",
+   "end_date": "2026-09-23"
+  },
+  {
+   "contract_id": "C-2023-135",
+   "vendor_id": "V-1035",
+   "vendor_name": "Brightpath Training Ltd",
+   "description": "Annual maintenance & support",
+   "annual_value": 18000.0,
+   "currency": "USD",
+   "end_date": "2026-12-25"
+  },
+  {
+   "contract_id": "C-2023-136",
+   "vendor_id": "V-1036",
+   "vendor_name": "Contour Plastics LLC",
+   "description": "Managed services agreement",
+   "annual_value": 72000.0,
+   "currency": "USD",
+   "end_date": "2026-11-24"
+  },
+  {
+   "contract_id": "C-2023-137",
+   "vendor_id": "V-1037",
+   "vendor_name": "Gemini Freight Brokers",
+   "description": "Managed services agreement",
+   "annual_value": 72000.0,
+   "currency": "USD",
+   "end_date": "2026-09-25"
+  },
+  {
+   "contract_id": "C-2023-138",
+   "vendor_id": "V-1038",
+   "vendor_name": "Apex Valve & Fitting",
+   "description": "Annual maintenance & support",
+   "annual_value": 85000.0,
+   "currency": "USD",
+   "end_date": "2026-08-22"
+  },
+  {
+   "contract_id": "C-2023-139",
+   "vendor_id": "V-1039",
+   "vendor_name": "Halcyon Media Group",
+   "description": "Annual maintenance & support",
+   "annual_value": 85000.0,
+   "currency": "USD",
+   "end_date": "2026-07-24"
+  },
+  {
+   "contract_id": "C-2023-140",
+   "vendor_id": "V-1040",
+   "vendor_name": "Driftwood Catering Co.",
+   "description": "Annual maintenance & support",
+   "annual_value": 18000.0,
+   "currency": "USD",
+   "end_date": "2026-09-16"
+  }
+ ],
+ "fx_to_usd": {
+  "USD": 1.0,
+  "EUR": 1.08,
+  "GBP": 1.27,
+  "CAD": 0.73,
+  "JPY": 0.0067,
+  "SEK": 0.095,
+  "CHF": 1.13
+ },
+ "sanctions": {
+  "entities": [
+   {
+    "name": "Volkov Trading House",
+    "country": "Cyprus"
+   },
+   {
+    "name": "Red Sea Maritime Services",
+    "country": "United Arab Emirates"
+   },
+   {
+    "name": "Kestrel Dynamics FZE",
+    "country": "United Arab Emirates"
+   },
+   {
+    "name": "Arcadia Dual-Use Components",
+    "country": "Turkey"
+   },
+   {
+    "name": "Golden Crescent Exports",
+    "country": "Malaysia"
+   },
+   {
+    "name": "Borealis Shipping & Bunkering",
+    "country": "Panama"
+   }
+  ],
+  "high_risk_countries": [
+   "Myanmar",
+   "Belarus",
+   "Venezuela",
+   "Nicaragua"
+  ]
+ }
+}

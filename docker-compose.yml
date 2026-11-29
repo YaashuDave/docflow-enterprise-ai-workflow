@@ -1,0 +1,44 @@
+# Local topology mirroring production: the API (Semantic Kernel agent) talks to a separately
+# running MCP tool server over streamable HTTP. In Azure: two Container Apps on a private VNet,
+# Azure OpenAI via private endpoint, API keys / managed identity from Key Vault, workflow store on
+# PostgreSQL/Cosmos DB, traces to Application Insights.
+#
+#   docker compose up --build                                  -> API + reviewer console on :8000
+#   docker compose --profile observability up --build          -> + trace dashboard on :18888
+services:
+  mcp:
+    build: .
+    command: ["python", "-m", "docflow.mcp_server", "--transport", "streamable-http", "--host", "0.0.0.0", "--port", "8765"]
+    environment:
+      DOCFLOW_MCP_ALLOWED_HOSTS: mcp:8765
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 8765), 2)"]
+      interval: 10s
+      retries: 5
+  api:
+    build: .
+    ports: ["8000:8000"]
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DOCFLOW_MCP_URL: http://mcp:8765/mcp
+      DOCFLOW_LLM_PROVIDER: ${DOCFLOW_LLM_PROVIDER:-azure_openai}
+      DOCFLOW_DB_PATH: /app/var/docflow.db
+      DOCFLOW_OTEL: ${DOCFLOW_OTEL:-false}
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-http://aspire:18890}
+      OTEL_SERVICE_NAME: docflow-api
+    volumes:
+      - docflow-data:/app/var   # durable workflow store + audit trail survive container restarts
+    depends_on:
+      mcp:
+        condition: service_healthy
+  aspire:
+    # OpenTelemetry trace viewer (.NET Aspire dashboard). Set DOCFLOW_OTEL=true for the api service.
+    image: mcr.microsoft.com/dotnet/aspire-dashboard:9.0
+    profiles: ["observability"]
+    ports: ["18888:18888"]
+    environment:
+      DOTNET_DASHBOARD_UNSECURED_ALLOW_ANONYMOUS: "true"
+volumes:
+  docflow-data:

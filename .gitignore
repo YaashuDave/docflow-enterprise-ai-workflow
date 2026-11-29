@@ -1,0 +1,45 @@
+# --- secrets and local configuration: never committed -------------------------
+.env
+.env.*
+*.env
+secrets/
+*.pem
+*.key
+*.pfx
+credentials*.json
+# private infrastructure notes
+gpu-cluster-briefing*
+*briefing*.md
+.claude/
+
+# --- local environment / tooling ---------------------------------------------------
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.tools/
+
+# --- generated data ------------------------------------------------------------------
+var/
+datasets/external/
+
+# eval runs: only the published benchmark summaries are versioned (no per-workflow traces)
+runs/*
+!runs/.gitkeep
+!runs/gpt52/
+!runs/gpt52-holdout/
+!runs/gpt52-noguard/
+!runs/gpt52-langgraph/
+!runs/qwen14b-sk/
+!runs/qwen14b-sk-noguard/
+!runs/qwen14b-langgraph/
+!runs/scripted-oracle/
+!runs/scripted-oracle-holdout/
+runs/*/*
+!runs/*/summary.json
+!runs/*/report.md
+!runs/gpt52/judge_groundedness*.json

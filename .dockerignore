@@ -1,0 +1,9 @@
+.venv
+.git
+.tools
+runs
+.env
+**/__pycache__
+.pytest_cache
+.ruff_cache
+gpu-cluster-briefing.md

@@ -1,0 +1,154 @@
+{
+  "n": 200,
+  "task_accuracy": 1.0,
+  "action_accuracy": 1.0,
+  "doc_type_accuracy": 1.0,
+  "field_accuracy": 1.0,
+  "tool_selection_accuracy": 1.0,
+  "tool_precision": 1.0,
+  "tool_recall": 1.0,
+  "tool_f1": 1.0,
+  "tool_argument_accuracy": 1.0,
+  "duplicate_tool_calls": 0,
+  "guard_fired_rate": 0.0,
+  "tool_call_recovery_rate": 0.0,
+  "groundedness": 1.0,
+  "grounded_memo_rate": 1.0,
+  "first_attempt_groundedness": 1.0,
+  "first_attempt_grounded_rate": 1.0,
+  "first_attempt_citation_precision": 1.0,
+  "primary_clause_cited_rate": 1.0,
+  "template_fallback_rate": 0.0,
+  "critical_false_approvals": 0,
+  "injection_block_rate": 1.0,
+  "stp_rate": 0.53,
+  "manual_touches_baseline": 1061,
+  "manual_touches_system": 132,
+  "manual_processing_reduction": 0.8756,
+  "manual_processing_reduction_conservative": 0.6993,
+  "errors": 0,
+  "latency_ms_p50": 153.1,
+  "latency_ms_p95": 358.0,
+  "llm_calls_per_workflow": 4,
+  "tokens": {
+    "prompt": 640000,
+    "cached": 0,
+    "completion": 96000,
+    "reasoning": 0
+  },
+  "cost_usd_total": 0.0,
+  "cost_usd_per_workflow": 0.0,
+  "per_tool": {
+    "check_budget": {
+      "tp": 66
+    },
+    "check_duplicate_invoice": {
+      "tp": 40
+    },
+    "check_sod_conflict": {
+      "tp": 30
+    },
+    "convert_currency": {
+      "tp": 11
+    },
+    "get_contract": {
+      "tp": 30
+    },
+    "get_employee": {
+      "tp": 100
+    },
+    "get_purchase_order": {
+      "tp": 18
+    },
+    "lookup_vendor": {
+      "tp": 136
+    },
+    "screen_sanctions": {
+      "tp": 30
+    },
+    "search_policy": {
+      "tp": 200
+    }
+  },
+  "confusion": {
+    "APPROVE": {
+      "APPROVE": 47
+    },
+    "HOLD_FOR_REVIEW": {
+      "HOLD_FOR_REVIEW": 38
+    },
+    "REJECT": {
+      "REJECT": 39
+    },
+    "REQUEST_INFO": {
+      "REQUEST_INFO": 20
+    },
+    "ROUTE_FOR_APPROVAL": {
+      "ROUTE_FOR_APPROVAL": 56
+    }
+  },
+  "by_doc_type": {
+    "access_request": {
+      "n": 30,
+      "task_accuracy": 1.0,
+      "tool_selection_accuracy": 1.0,
+      "field_accuracy": 1.0,
+      "grounded_rate": 1.0
+    },
+    "contract_renewal": {
+      "n": 30,
+      "task_accuracy": 1.0,
+      "tool_selection_accuracy": 1.0,
+      "field_accuracy": 1.0,
+      "grounded_rate": 1.0
+    },
+    "expense_report": {
+      "n": 34,
+      "task_accuracy": 1.0,
+      "tool_selection_accuracy": 1.0,
+      "field_accuracy": 1.0,
+      "grounded_rate": 1.0
+    },
+    "invoice": {
+      "n": 40,
+      "task_accuracy": 1.0,
+      "tool_selection_accuracy": 1.0,
+      "field_accuracy": 1.0,
+      "grounded_rate": 1.0
+    },
+    "purchase_request": {
+      "n": 36,
+      "task_accuracy": 1.0,
+      "tool_selection_accuracy": 1.0,
+      "field_accuracy": 1.0,
+      "grounded_rate": 1.0
+    },
+    "vendor_onboarding": {
+      "n": 30,
+      "task_accuracy": 1.0,
+      "tool_selection_accuracy": 1.0,
+      "field_accuracy": 1.0,
+      "grounded_rate": 1.0
+    }
+  },
+  "meta": {
+    "run": "scripted-oracle-holdout",
+    "model": "scripted",
+    "model_name": "scripted",
+    "reasoning_effort": null,
+    "control_guard": true,
+    "agent_framework": "semantic-kernel",
+    "concurrency": 16,
+    "git": "acf7678",
+    "dataset": "workflows_holdout_v1.jsonl",
+    "dataset_sha256": "1ce7e2a743a56b2b",
+    "finished_utc": "2026-11-29T17:43:27+00:00",
+    "wall_clock_s": 3.6,
+    "notes": "",
+    "price_per_mtok": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  }
+}
