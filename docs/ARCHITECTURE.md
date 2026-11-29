@@ -1,4 +1,4 @@
-# Architecture & technology decisions
+# DocFlow - Architecture & technology decisions
 
 ## 1. Problem
 
@@ -22,31 +22,38 @@ grounded recommendation -> action* - and proves its quality with a repeatable ev
 The LLM never approves anything on its own authority, and every tool is read-only. Failures are
 *closed*: missing evidence, tool errors, or pipeline exceptions produce `HOLD_FOR_REVIEW`, never an approval.
 
-## 3. Component view
+## 3. System view
 
-```
-                 +-------------------------------- FastAPI (async) ---------------------------------+
- upload / JSON ->| POST /v1/workflows  -> background task -> DocflowRuntime.run()   /review (HITL)   |
-                 +------------------------------------------|----------------------------------------+
-                                                            v
-  0 security screen (regex, SEC-1)                                      Semantic Kernel Kernel
-  1 classify+extract ---- strict JSON schema ----> Azure OpenAI / vLLM   |- chat service (Azure / OpenAI-compatible)
-  2 investigate ---- ChatCompletionAgent, auto function calling -------> |- MCP plugin (stdio | streamable HTTP)
-  3 control guard ---- control matrix -> kernel.invoke(missing tools) -> |- function-invocation filter = audit log
-  4 rules engine (pure Python)  -> action + route_to + checks                         |
-  5 recommendation memo ---- strict JSON schema ----> LLM                              v
-  6 grounding verifier -> 1 repair attempt -> template fallback       MCP server (FastMCP, read-only tools)
-                                                                      vendor master | POs | paid ledger | HRIS
-  LangChain: policy handbook -> MarkdownHeaderTextSplitter -> BM25    budgets | contracts | sanctions | SoD | FX
-             retriever (search_policy tool); PDF/text loaders         search_policy (LangChain BM25)
-```
+![DocFlow architecture](architecture.svg)
 
-Code map: `pipeline/runtime.py` (stages), `mcp_server/server.py` (tools), `tools/impl.py` (tool logic),
-`rules/engine.py` + `rules/control_matrix.py` (policy), `retrieval/policy_index.py` (LangChain),
-`pipeline/grounding.py` (verifier), `evals/*` (harness), `api/app.py` (service),
-`agents_alt/langgraph_runtime.py` (comparison agent).
+| Concern | Code |
+|---|---|
+| Pipeline stages | `pipeline/runtime.py` |
+| Grounding verifier | `pipeline/grounding.py` |
+| MCP tool server | `mcp_server/server.py` |
+| Tool logic | `tools/impl.py` |
+| Policy | `rules/engine.py`, `rules/control_matrix.py` |
+| LangChain retrieval | `retrieval/policy_index.py` |
+| Model providers | `llm/factory.py` |
+| LangGraph comparison agent | `agents_alt/` |
+| Service | `api/` |
+| Evaluation harness | `evals/` |
+| Tracing | `observability.py` |
 
-## 4. Technology decisions, alternatives, and what would go wrong with them
+## 4. Technology decisions
+
+### At a glance
+
+| Layer | Choice | Main alternative | Deciding reason |
+|---|---|---|---|
+| Model platform | Azure OpenAI (GPT-5.2) | OpenAI API, self-hosted vLLM, other clouds/providers | Enterprise identity, network and data controls; the provider is swappable and measured (see "Model provider portability") |
+| Agent runtime | Semantic Kernel | LangGraph, Microsoft Agent Framework, raw SDK loop | Filters give one audited choke point for every tool call |
+| Tools | MCP server, read-only | Framework-native tools, REST | One tool layer for every client; credential isolation |
+| Retrieval | LangChain + BM25 | Vector DB / Azure AI Search | Small, precise corpus: exact, explainable, no extra infrastructure |
+| Decision | Python rules engine | LLM decides | Deterministic, testable, auditable |
+| Output format | Strict JSON-schema structured outputs | Free text + parsing | Removes malformed output before accuracy is measured |
+| Ingestion of scans | Azure AI Document Intelligence | Vision LLM directly | Deterministic OCR with page coordinates for audit |
+| Service | FastAPI | Flask, Django, Azure Functions | Async end to end; shared Pydantic models |
 
 ### Python
 The entire agent/LLM ecosystem (SK, LangChain, MCP SDK, Azure AI Evaluation, vLLM) is first-class in
@@ -108,7 +115,7 @@ Python. *Alternative:* C#/.NET - SK and MCP are also first-class there and it is
   couples tools to one framework and one process; every new client re-implements them.
 - *Alternative - direct REST/OpenAPI tools:* workable, but no standard discovery, schema or
   annotation semantics for LLM clients.
-- Trade-off: an extra hop. Measured tool latency is single-digit milliseconds over stdio (see traces).
+- Trade-off: an extra process hop per tool call. It is small next to model latency, and it buys deployment and credential isolation.
 
 ### FastAPI (service layer)
 - The stack is asyncio end to end (SK, MCP client, OpenAI SDK) - an async framework avoids thread-pool
@@ -128,6 +135,36 @@ An LLM deciding spend approvals would make the outcome probabilistic and the aud
 prose. The engine encodes each handbook clause, returns per-check evidence, and is validated against
 hand-written gold labels on all 200 workflows (oracle test: 0 mismatches).
 
+### Azure AI Document Intelligence in front of extraction (scans and images)
+- **What it gives.** Deterministic, versioned OCR/layout with per-word confidence and bounding boxes,
+  so an extracted value can be traced to a region of the page (audit, reviewer highlighting).
+  Layout Markdown keeps tables and feeds the existing text extraction unchanged.
+- **Alternative: send page images straight to a vision LLM.** Simpler, but it gives no coordinates
+  or confidence and makes OCR part of a probabilistic call.
+- **How it will be settled.** `realdocs/` benchmarks both on public receipts (SROIE, CORD) instead of
+  assuming. Digital PDFs skip OCR and use the local LangChain loader.
+
+### Model provider portability (why Azure OpenAI, and why not "just Claude")
+- **Why Azure OpenAI.** The model was a platform decision (Azure estate, Entra ID, private
+  networking), not a claim that one model is best.
+- **How portability is achieved.** The model sits behind `llm/factory.py`. Tools are MCP and the
+  decision is code, so another provider is an adapter, not a redesign. Claude on Microsoft Foundry
+  would keep the same Azure governance.
+- **What is measured.** Two very different models already run through the same interface: GPT-5.2
+  on Azure, and Qwen2.5-14B self-hosted. The harness measures any candidate on the same 400
+  workflows.
+- **What no model is trusted with.** No model, however strong, makes the approval decision: that is
+  an architectural control, not a model limitation.
+
+### Tool-call robustness for open-weights models
+- **Tool-call recovery (open-weights only).** Qwen in fp16 sometimes corrupted `</tool_call>` tags,
+  and vLLM then dropped valid calls. A recovery adapter (`llm/toolcall_recovery.py`, OpenAI-compatible
+  provider only) rebuilds well-formed calls. It is reported as its own metric so it never silently
+  inflates tool selection.
+- **Least-privilege tool scoping (`DOCFLOW_TOOL_SCOPING`, opt-in).** Each document type sees only its
+  tool menu. Conditional tools stay in the menu, so the model still makes those choices. It is
+  measured as a separate ablation.
+
 ## 5. Safety properties (each covered by tests)
 
 - **Fail closed** - missing evidence -> `MISSING_EVIDENCE` -> `HOLD_FOR_REVIEW`; pipeline error -> hold.
@@ -138,16 +175,12 @@ hand-written gold labels on all 200 workflows (oracle test: 0 mismatches).
 - **Least privilege** - every tool is read-only; actions happen in the workflow layer after the decision.
 - **Grounded memos** - citations must reference clauses actually provided; every number must appear in
   the evidence; one repair attempt, then a deterministic template. Ungrounded text never ships.
-- **Human in the loop** - routed / held items wait in `pending_review`; reviewer accept/override is recorded.
+- **Human in the loop** - routed / held items wait in `pending_review`; overrides need a written reason;
+  the reviewer identity comes from the credential and nobody can review their own submission.
+- **Auditability** - every tool call (agent or guard) is recorded on the workflow; every submission,
+  decision and review is an append-only audit event.
 
-## 6. Production path on Azure (not deployed in this repo)
-
-Azure Container Apps (API, MCP server) on a VNet, Azure OpenAI via private endpoint with managed identity,
-Key Vault for secrets, Cosmos DB/PostgreSQL behind the `Store` interface, Application Insights via
-OpenTelemetry (SK emits OTel spans), Azure Document Intelligence in front of ingestion for scanned PDFs,
-and Azure AI Search when the policy corpus outgrows BM25.
-
-## Service hardening decisions
+## 6. Service hardening decisions
 
 | Decision | Chosen | Alternatives considered | Why |
 |---|---|---|---|
@@ -157,3 +190,22 @@ and Azure AI Search when the policy corpus outgrows BM25.
 | Reviewer UI | One static page served by FastAPI (no build step) | React/Next.js app, Power Apps, Teams-only | The console's only job is triage and decision with full evidence. A SPA framework adds a toolchain without adding capability here. In a Microsoft shop the natural next step is a Teams adaptive card that calls the same `/review` endpoint; the API is the product. **Limitation:** Entra sign-in in the browser (MSAL.js) is not wired, so the console works in `none` / `api_key` modes. |
 | Observability | OpenTelemetry (SK's native `gen_ai` spans + one span per stage), exporter by env var | Vendor SDK directly, LangSmith | Vendor-neutral. The same code sends to Application Insights in Azure or to any OTLP backend locally (Aspire dashboard in compose). Spans carry metadata only; prompt and document content are excluded for PII reasons. LangSmith only sees LangChain/LangGraph and is a third-party data processor. |
 | Quality gates | `docflow gate` with two CI tiers: scripted plumbing gate on every push (free) + manual model gate on Azure (~$0.60 / 40 workflows) | Run the model eval on every push | Model evals cost money and are non-deterministic. The scripted gate catches wiring regressions deterministically; the model gate runs before merging prompt, tool, model or framework changes. |
+
+## 7. Production path on Azure
+
+**Already in place in this repo:**
+- Entra ID token validation and roles
+- Durable store with audit trail
+- OpenTelemetry export (Application Insights via env var)
+- Document Intelligence ingestion
+- Two-service Docker topology
+- CI gates
+
+**Still to do for production:**
+- Azure Container Apps (API, MCP server) on a VNet
+- Azure OpenAI via private endpoint with managed identity
+- Key Vault for secrets
+- PostgreSQL / Cosmos DB behind the `Store` interface
+- Entra sign-in in the console (MSAL.js)
+- Teams adaptive card for approvers
+- Azure AI Search when the policy corpus outgrows BM25
