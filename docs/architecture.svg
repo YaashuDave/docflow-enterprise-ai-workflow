@@ -1,0 +1,208 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4f46e5"/>
+    </marker>
+    <filter id="sh" x="-5%" y="-5%" width="110%" height="120%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#0f172a" flood-opacity="0.10"/>
+    </filter>
+    <style>
+      .t  { fill:#0f172a; font-size:13px; }
+      .ts { fill:#334155; font-size:11.5px; }
+      .tx { fill:#64748b; font-size:11px; }
+      .h  { fill:#0f172a; font-size:14px; font-weight:600; }
+      .lab{ fill:#475569; font-size:11px; font-weight:600; letter-spacing:.06em; }
+      .num{ fill:#ffffff; font-size:11px; font-weight:700; }
+      .line{ stroke:#475569; stroke-width:1.6; fill:none; }
+      .dash{ stroke:#4f46e5; stroke-width:1.4; fill:none; stroke-dasharray:5 4; }
+    </style>
+  </defs>
+
+  <!-- canvas -->
+  <rect x="0" y="0" width="1440" height="900" rx="18" fill="#ffffff"/>
+  <text x="40" y="46" font-size="22" font-weight="700" fill="#0f172a">DocFlow — document-to-action architecture</text>
+  <text x="40" y="70" class="tx" font-size="13">LLM proposes (extract · gather evidence · explain) — deterministic code disposes (policy decision) — people handle the exceptions</text>
+
+  <!-- ============ MODEL PLATFORM ============ -->
+  <rect x="420" y="92" width="740" height="58" rx="10" fill="#eef2ff" stroke="#c7d2fe" filter="url(#sh)"/>
+  <text x="440" y="116" class="h">Model platform</text>
+  <text x="440" y="137" class="ts">Azure OpenAI on AI Foundry · GPT-5.2 (structured outputs, parallel tool calls)   |   or any OpenAI-compatible endpoint · vLLM · Qwen2.5-14B</text>
+
+  <!-- ============ INPUTS ============ -->
+  <text x="40" y="190" class="lab">INPUTS</text>
+  <g filter="url(#sh)">
+    <rect x="40" y="200" width="210" height="62" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+    <rect x="40" y="274" width="210" height="62" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+    <rect x="40" y="348" width="210" height="62" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  </g>
+  <text x="56" y="225" class="t">Shared inbox / Power Automate</text>
+  <text x="56" y="245" class="tx">invoices · expense reports</text>
+  <text x="56" y="299" class="t">ERP · ticketing · SharePoint</text>
+  <text x="56" y="319" class="tx">purchase / access / renewal requests</text>
+  <text x="56" y="373" class="t">Uploads: PDF · scan · image</text>
+  <text x="56" y="393" class="tx">OCR via Azure Document Intelligence</text>
+  <path class="line" d="M250 305 H286" marker-end="url(#arr)"/>
+
+  <!-- ============ SERVICE BOUNDARY ============ -->
+  <rect x="290" y="172" width="880" height="280" rx="14" fill="#fbfcfe" stroke="#94a3b8" stroke-dasharray="6 4"/>
+  <text x="308" y="442" class="lab">DOCFLOW SERVICE · FastAPI + Semantic Kernel</text>
+  <text x="1152" y="442" class="tx" text-anchor="end">Entra ID / API-key auth · roles · durable store + append-only audit trail</text>
+
+  <!-- pipeline stages: x = 308 + i*122, w = 110 -->
+  <g filter="url(#sh)">
+    <rect x="308"  y="224" width="110" height="92" rx="10" fill="#fff7ed" stroke="#fdba74"/>
+    <rect x="430"  y="224" width="110" height="92" rx="10" fill="#eef2ff" stroke="#a5b4fc"/>
+    <rect x="552"  y="224" width="110" height="92" rx="10" fill="#eef2ff" stroke="#a5b4fc"/>
+    <rect x="674"  y="224" width="110" height="92" rx="10" fill="#ecfdf5" stroke="#6ee7b7"/>
+    <rect x="796"  y="224" width="110" height="92" rx="10" fill="#ecfdf5" stroke="#6ee7b7"/>
+    <rect x="918"  y="224" width="110" height="92" rx="10" fill="#eef2ff" stroke="#a5b4fc"/>
+    <rect x="1040" y="224" width="110" height="92" rx="10" fill="#ecfdf5" stroke="#6ee7b7"/>
+  </g>
+  <!-- step badges -->
+  <g>
+    <circle cx="326"  cy="242" r="10" fill="#ea580c"/><text x="326"  y="246" class="num" text-anchor="middle">1</text>
+    <circle cx="448"  cy="242" r="10" fill="#4f46e5"/><text x="448"  y="246" class="num" text-anchor="middle">2</text>
+    <circle cx="570"  cy="242" r="10" fill="#4f46e5"/><text x="570"  y="246" class="num" text-anchor="middle">3</text>
+    <circle cx="692"  cy="242" r="10" fill="#059669"/><text x="692"  y="246" class="num" text-anchor="middle">4</text>
+    <circle cx="814"  cy="242" r="10" fill="#059669"/><text x="814"  y="246" class="num" text-anchor="middle">5</text>
+    <circle cx="936"  cy="242" r="10" fill="#4f46e5"/><text x="936"  y="246" class="num" text-anchor="middle">6</text>
+    <circle cx="1058" cy="242" r="10" fill="#059669"/><text x="1058" y="246" class="num" text-anchor="middle">7</text>
+  </g>
+  <text x="318" y="272" class="t" font-weight="600">Security</text><text x="318" y="288" class="t" font-weight="600">screen</text>
+  <text x="318" y="306" class="tx">injection check</text>
+  <text x="440" y="272" class="t" font-weight="600">Classify +</text><text x="440" y="288" class="t" font-weight="600">extract</text>
+  <text x="440" y="306" class="tx">strict JSON schema</text>
+  <text x="562" y="272" class="t" font-weight="600">Investigate</text><text x="562" y="288" class="t" font-weight="600">(SK agent)</text>
+  <text x="562" y="306" class="tx">calls MCP tools</text>
+  <text x="684" y="272" class="t" font-weight="600">Control</text><text x="684" y="288" class="t" font-weight="600">guard</text>
+  <text x="684" y="306" class="tx">backfills skipped</text>
+  <text x="806" y="272" class="t" font-weight="600">Rules</text><text x="806" y="288" class="t" font-weight="600">engine</text>
+  <text x="806" y="306" class="tx">action + approver</text>
+  <text x="928" y="272" class="t" font-weight="600">Memo</text><text x="928" y="288" class="t" font-weight="600">writer</text>
+  <text x="928" y="306" class="tx">clause citations</text>
+  <text x="1050" y="272" class="t" font-weight="600">Grounding</text><text x="1050" y="288" class="t" font-weight="600">verifier</text>
+  <text x="1050" y="306" class="tx">checks every claim</text>
+
+  <!-- stage arrows -->
+  <path class="line" d="M418 270 H428" marker-end="url(#arr)"/>
+  <path class="line" d="M540 270 H550" marker-end="url(#arr)"/>
+  <path class="line" d="M662 270 H672" marker-end="url(#arr)"/>
+  <path class="line" d="M784 270 H794" marker-end="url(#arr)"/>
+  <path class="line" d="M906 270 H916" marker-end="url(#arr)"/>
+  <path class="line" d="M1028 270 H1038" marker-end="url(#arr)"/>
+
+  <!-- model calls (dashed) -->
+  <path class="dash" d="M485 150 V222" marker-end="url(#arrBlue)"/>
+  <path class="dash" d="M607 150 V222" marker-end="url(#arrBlue)"/>
+  <path class="dash" d="M973 150 V222" marker-end="url(#arrBlue)"/>
+
+  <!-- fail-closed note -->
+  <rect x="760" y="336" width="390" height="80" rx="10" fill="#f0fdf4" stroke="#bbf7d0"/>
+  <text x="776" y="358" class="t" font-weight="600">Fail closed</text>
+  <text x="776" y="377" class="ts">Missing evidence or any pipeline error → HOLD_FOR_REVIEW</text>
+  <text x="776" y="395" class="ts">The model never decides · ungrounded memo → repair → template</text>
+  <rect x="308" y="336" width="280" height="80" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="324" y="358" class="t" font-weight="600">Every tool call audited</text>
+  <text x="324" y="377" class="ts">SK filter records tool, arguments,</text>
+  <text x="324" y="395" class="ts">result and source (agent or guard)</text>
+
+  <!-- ============ OUTPUTS ============ -->
+  <text x="1200" y="190" class="lab">OUTCOMES</text>
+  <g filter="url(#sh)">
+    <rect x="1200" y="200" width="200" height="104" rx="10" fill="#ecfdf5" stroke="#6ee7b7"/>
+    <rect x="1200" y="318" width="200" height="116" rx="10" fill="#fff7ed" stroke="#fdba74"/>
+  </g>
+  <text x="1216" y="224" class="h">Straight-through</text>
+  <text x="1216" y="244" class="ts">Approve · Reject ·</text>
+  <text x="1216" y="261" class="ts">Request info</text>
+  <text x="1216" y="284" class="tx">back to the source system, no touch</text>
+  <text x="1216" y="342" class="h">Human review</text>
+  <text x="1216" y="362" class="ts">Route to approver · Hold</text>
+  <text x="1216" y="380" class="ts">Reviewer console (/ui):</text>
+  <text x="1216" y="397" class="tx">evidence, checks, memo, audit</text>
+  <text x="1216" y="414" class="tx">accept or override (reason required)</text>
+  <path class="line" d="M1150 258 H1198" marker-end="url(#arr)"/>
+  <path class="line" d="M1150 290 C1176 290 1176 360 1198 360" marker-end="url(#arr)"/>
+
+  <!-- ============ MCP TOOL SERVER ============ -->
+  <rect x="290" y="472" width="560" height="186" rx="14" fill="#f5f3ff" stroke="#c4b5fd" filter="url(#sh)"/>
+  <text x="308" y="497" class="lab">MCP TOOL SERVER · separate service · read-only tools</text>
+  <text x="832" y="497" class="tx" text-anchor="end">stdio or streamable HTTP</text>
+  <g class="ts">
+    <text x="312" y="526">• lookup_vendor</text>
+    <text x="312" y="548">• get_purchase_order</text>
+    <text x="312" y="570">• check_duplicate_invoice</text>
+    <text x="312" y="592">• check_budget</text>
+    <text x="500" y="526">• get_employee</text>
+    <text x="500" y="548">• convert_currency</text>
+    <text x="500" y="570">• screen_sanctions</text>
+    <text x="500" y="592">• check_sod_conflict</text>
+    <text x="680" y="526">• get_contract</text>
+    <text x="680" y="548">• search_policy</text>
+  </g>
+  <text x="312" y="628" class="tx">Same server is reused unchanged by the LangGraph agent, Claude Desktop, VS Code / Copilot Studio</text>
+  <text x="312" y="645" class="tx">Agent sees only tool contracts — never system-of-record credentials</text>
+  <path class="line" d="M607 316 V470" marker-end="url(#arr)"/>
+  <path class="line" d="M729 316 V470" marker-end="url(#arr)"/>
+  <text x="617" y="466" class="tx">agent calls</text>
+  <text x="739" y="466" class="tx">guard backfill</text>
+
+  <!-- ============ SYSTEMS OF RECORD ============ -->
+  <rect x="880" y="472" width="290" height="186" rx="14" fill="#f8fafc" stroke="#cbd5e1" filter="url(#sh)"/>
+  <text x="898" y="497" class="lab">SYSTEMS OF RECORD (simulated)</text>
+  <g class="ts">
+    <text x="900" y="526">Vendor master · Purchase orders</text>
+    <text x="900" y="548">Paid-invoice ledger · HR records</text>
+    <text x="900" y="570">Budgets · Contract register</text>
+    <text x="900" y="592">Sanctions list · SoD matrix · FX rates</text>
+  </g>
+  <text x="900" y="622" class="t" font-weight="600">Policy handbook · 32 clauses</text>
+  <text x="900" y="641" class="tx">LangChain splitter + BM25 retriever</text>
+  <path class="line" d="M850 565 H878" marker-end="url(#arr)"/>
+
+  <!-- ============ EVALUATION + OPERATIONS ============ -->
+  <rect x="1200" y="472" width="200" height="186" rx="14" fill="#fefce8" stroke="#fde68a" filter="url(#sh)"/>
+  <text x="1216" y="497" class="lab">OBSERVABILITY</text>
+  <text x="1216" y="524" class="ts">OpenTelemetry spans</text>
+  <text x="1216" y="542" class="ts">per stage, model call</text>
+  <text x="1216" y="560" class="ts">and tool call</text>
+  <text x="1216" y="586" class="tx">→ Application Insights</text>
+  <text x="1216" y="603" class="tx">→ any OTLP backend</text>
+  <text x="1216" y="628" class="tx">metadata only, no</text>
+  <text x="1216" y="644" class="tx">document text (PII)</text>
+
+  <rect x="40" y="690" width="1360" height="130" rx="14" fill="#f8fafc" stroke="#cbd5e1" filter="url(#sh)"/>
+  <text x="60" y="716" class="lab">EVALUATION HARNESS · repeatable agent tests</text>
+  <g>
+    <rect x="60" y="732" width="300" height="72" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="76" y="756" class="t" font-weight="600">Gold-labelled workflows</text>
+    <text x="76" y="776" class="ts">200 dev + 200 held-out · 6 doc types</text>
+    <text x="76" y="793" class="tx">labels written from policy, not by the engine</text>
+    <rect x="376" y="732" width="340" height="72" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="392" y="756" class="t" font-weight="600">Metrics</text>
+    <text x="392" y="776" class="ts">task accuracy · tool selection · groundedness</text>
+    <text x="392" y="793" class="tx">wrong approvals · injection · manual-processing · cost</text>
+    <rect x="732" y="732" width="300" height="72" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="748" y="756" class="t" font-weight="600">Ablations + independent judge</text>
+    <text x="748" y="776" class="ts">model · framework (SK vs LangGraph) · guard</text>
+    <text x="748" y="793" class="tx">Azure AI Evaluation groundedness judge</text>
+    <rect x="1048" y="732" width="332" height="72" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="1064" y="756" class="t" font-weight="600">CI quality gates</text>
+    <text x="1064" y="776" class="ts">every push: tests + scripted 200-workflow gate</text>
+    <text x="1064" y="793" class="tx">on demand: model gate on Azure OpenAI</text>
+  </g>
+
+  <!-- legend -->
+  <g transform="translate(40,848)">
+    <rect x="0" y="0" width="16" height="12" rx="3" fill="#eef2ff" stroke="#a5b4fc"/><text x="24" y="11" class="tx">LLM step</text>
+    <rect x="110" y="0" width="16" height="12" rx="3" fill="#ecfdf5" stroke="#6ee7b7"/><text x="134" y="11" class="tx">deterministic code</text>
+    <rect x="270" y="0" width="16" height="12" rx="3" fill="#fff7ed" stroke="#fdba74"/><text x="294" y="11" class="tx">security / human</text>
+    <rect x="410" y="0" width="16" height="12" rx="3" fill="#f5f3ff" stroke="#c4b5fd"/><text x="434" y="11" class="tx">MCP tools</text>
+    <line x1="530" y1="6" x2="560" y2="6" class="dash"/><text x="568" y="11" class="tx">model call</text>
+    <line x1="660" y1="6" x2="690" y2="6" class="line"/><text x="698" y="11" class="tx">data / control flow</text>
+  </g>
+  <text x="1400" y="859" class="tx" text-anchor="end">Python · Semantic Kernel · LangChain · LangGraph · MCP · FastAPI · Azure OpenAI</text>
+</svg>

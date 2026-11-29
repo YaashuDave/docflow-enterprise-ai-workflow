@@ -1,25 +1,71 @@
-# Docflow - Enterprise AI Workflow & Evaluation Harness
+# DocFlow — Enterprise AI Workflow & Evaluation Harness
 
-A document-to-action agent for back-office operations (invoices, purchase requests, expense reports,
-vendor onboarding, system-access requests, contract renewals), built on **Semantic Kernel**, **MCP**
-tools, **LangChain** retrieval, **Azure OpenAI (AI Foundry)** and **FastAPI**, with a repeatable
-evaluation harness that measures task accuracy, tool-selection accuracy and groundedness on 200
-gold-labelled workflows.
+[![ci](https://github.com/YaashuDave/docflow-enterprise-ai-workflow/actions/workflows/ci.yml/badge.svg)](https://github.com/YaashuDave/docflow-enterprise-ai-workflow/actions/workflows/ci.yml)
 
-- Architecture and the reasoning behind every technology choice: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
-- Results, methodology, ablations and limitations: [`docs/REPORT.md`](docs/REPORT.md)
+A **document-to-action agent** for back-office operations: invoices, purchase requests, expense
+reports, vendor onboarding, system-access requests and contract renewals.
+- **What it does.** It reads the document, gathers evidence from enterprise systems through **MCP**
+  tools, applies company policy, and either completes the request automatically or routes it to the
+  right person with a cited, verified recommendation.
+- **How it's built.** **Semantic Kernel**, **LangChain**, **MCP**, **FastAPI** and **Azure OpenAI**,
+  with a repeatable **evaluation harness** over 200 gold-labelled workflows.
 
-## How it works
+![DocFlow architecture](docs/architecture.svg)
 
-```
-document -> [security screen] -> [classify + extract: LLM, strict JSON schema]
-         -> [investigate: SK agent calls read-only MCP tools] -> [control guard: backfill skipped controls]
-         -> [rules engine: deterministic policy checks -> action + approver]
-         -> [memo: LLM with clause citations] -> [grounding verifier] -> API / human review
-```
+## Results
 
-The LLM extracts, gathers evidence and explains; deterministic code decides. Missing evidence fails
-closed to `HOLD_FOR_REVIEW`.
+GPT-5.2 on Azure OpenAI, measured on 200 dev and 200 held-out workflows:
+
+| Metric | Result |
+|---|---|
+| **Task accuracy** (correct action and approver) | **100%** (dev) · **100%** (held-out) |
+| **Tool-selection accuracy** (exact evidence set, agent only) | **100%** · **100%** |
+| **Groundedness** (deterministic verifier · independent Azure AI Evaluation judge) | **100%** · **200 / 200 pass** |
+| **Manual processing reduction** (touch model) | **87.6%**, the dataset's ceiling |
+| Wrong auto-approvals | **0** in every run, every model |
+| Cost / latency per workflow | ~$0.015 · ~8 s median |
+
+The **stress test** used a weaker self-hosted model, Qwen2.5-14B on vLLM:
+- **Tool use dropped:** it picked the exact tool set only 81.5% of the time.
+- **Outcomes held:** task accuracy stayed at **99%** with **zero** wrong approvals, because the control
+  guard and fail-closed rules absorbed its mistakes.
+- **Without the guard:** accuracy fell to 94%, and every extra error was a safe hold, never a wrong
+  approval.
+
+Full tables, ablations (model × framework × guard), failure analysis and caveats are in
+[`docs/REPORT.md`](docs/REPORT.md).
+
+## Approach
+
+**The LLM proposes; deterministic code decides.**
+- **The LLM's jobs.** It reads the document (strict JSON-schema extraction), decides which evidence
+  to fetch (a Semantic Kernel agent calling read-only MCP tools), and explains the outcome (a memo
+  citing policy clauses).
+- **The rules engine decides.** It encodes the policy handbook and makes the decision: approve,
+  reject, request information, route to the right approver, or hold.
+- **Safety nets:**
+  - a **control guard** fetches any mandatory evidence the agent skipped;
+  - missing evidence or any error **fails closed** to human review;
+  - a **grounding verifier** rejects memos with uncited claims or numbers not found in the evidence.
+
+| Layer | Choice | Why (alternative considered) |
+|---|---|---|
+| Models | Azure OpenAI (GPT-5.2) | Entra ID, private networking, data residency. Self-hosted vLLM is measured as the alternative |
+| Agent runtime | Semantic Kernel | Function-invocation filters audit every tool call; Azure-native auth. LangGraph is implemented and compared |
+| Tools | MCP server (read-only) | One tool layer for any client, with credential isolation. Framework-native tools would tie tools to one framework |
+| Retrieval | LangChain + BM25 | 32 precise policy clauses, so exact and explainable retrieval beats a vector DB at this scale |
+| Decisions | Python rules engine | Deterministic, testable and auditable. An LLM deciding spend would be probabilistic |
+| Service | FastAPI | Async end to end, and Pydantic models shared with the LLM schemas and the evals |
+| Evaluation | Own harness + Azure AI Evaluation | Gold labels written from policy, held-out set, ablations, independent judge, CI gates |
+
+The reasoning behind every choice, and what would go wrong with the alternatives, is in
+[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+
+**Enterprise features:**
+- **Access.** Entra ID / API-key authentication with roles, and segregation of duties (no
+  self-review).
+- **Records.** A durable store with an append-only audit trail, and a reviewer console.
+- **Operations.** OpenTelemetry tracing, Docker deployment, and CI quality gates.
 
 ## Quick start
 
@@ -97,16 +143,15 @@ same review endpoint) and swap SQLite for PostgreSQL / Cosmos DB behind the same
 
 | Path | What |
 |---|---|
-| `src/docflow/pipeline/runtime.py` | Semantic Kernel pipeline: extraction, MCP agent, guard, rules, memo, verifier |
-| `src/docflow/mcp_server/` | MCP tool server (FastMCP): 10 read-only enterprise tools |
-| `src/docflow/tools/impl.py` | Tool logic over the synthetic systems of record |
-| `src/docflow/rules/` | Rules engine (policy checks -> action) and control matrix |
+| `src/docflow/pipeline/` | Semantic Kernel pipeline (extract → agent → guard → rules → memo) and grounding verifier |
+| `src/docflow/mcp_server/`, `tools/` | MCP tool server (10 read-only tools) and the tool logic |
+| `src/docflow/rules/` | Rules engine and control matrix |
 | `src/docflow/retrieval/` | LangChain clause splitter + BM25 policy retriever |
-| `src/docflow/pipeline/grounding.py` | Deterministic groundedness verifier |
-| `src/docflow/evals/` | Metrics, runner, reports, Azure AI Evaluation judge |
 | `src/docflow/agents_alt/` | LangGraph agent over the same MCP server (comparison) |
-| `src/docflow/api/app.py` | FastAPI service with human-in-the-loop review |
-| `src/docflow/datagen/` | Deterministic generator: reference data + 200 gold workflows |
-| `src/docflow/data/policies/policy_handbook.md` | The control handbook (citation corpus) |
-| `datasets/workflows_v1.jsonl` | The evaluation set |
-| `runs/<name>/` | Per-run `results.jsonl` (full traces), `summary.json`, `report.md` |
+| `src/docflow/api/` | FastAPI service, auth, durable store + audit trail, reviewer console (`static/`) |
+| `src/docflow/evals/` | Metrics, runner, reports, judge, CI gate |
+| `src/docflow/realdocs/`, `ingest/` | Real scanned-receipt benchmark (SROIE/CORD), Document Intelligence OCR |
+| `src/docflow/datagen/` | Deterministic generator: reference data, dev and held-out workflows |
+| `datasets/` | `workflows_v1.jsonl` (dev), `workflows_holdout_v1.jsonl` (held-out) |
+| `runs/<name>/` | Published benchmark results: `summary.json`, `report.md` |
+| `docs/` | `REPORT.md` (results), `ARCHITECTURE.md` (decisions), `architecture.svg` |

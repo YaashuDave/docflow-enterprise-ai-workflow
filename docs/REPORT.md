@@ -1,4 +1,4 @@
-# Docflow - Project Report
+# DocFlow - Project Report
 
 ## Summary
 
@@ -11,190 +11,95 @@ information, route to the right approver, or hold for a specialist.
 - **Evaluation.** A harness measures the system on **200 gold-labelled workflows**, plus a 200-workflow
   held-out set.
 
-| Claim | Target | Measured (GPT-5.2, Azure OpenAI) |
-|---|---|---|
-| Task accuracy (action + approver) | 90%+ | **100%** dev, **100%** held-out |
-| Tool-selection accuracy (exact set, agent only) | 95% | **100%** dev, **100%** held-out |
-| Groundedness (deterministic verifier / independent judge) | high | **100%** / **200 of 200 pass** |
-| Manual processing reduction (touch model) | 40% | **87.6%**, the dataset ceiling; conservative model 69.8% |
-| Wrong auto-approvals | 0 | **0** in every run, every model |
+**Headline (GPT-5.2 on Azure OpenAI, 200 dev + 200 held-out workflows):**
+- **Task and tool selection.** 100% task accuracy, 100% tool-selection accuracy.
+- **Groundedness.** 100% on the deterministic verifier; 200 / 200 memos pass the independent judge.
+- **Workload.** 87.6% reduction in manual processing, which is the dataset's ceiling.
+- **Safety and cost.** Zero wrong auto-approvals in any run; about $0.015 and 8 s per workflow.
 
-**The stress test:** a weaker self-hosted model, Qwen2.5-14B. It reached only 81.5% tool selection,
-yet task accuracy stayed at 99% with zero wrong approvals. The control guard and fail-closed rules
-absorbed the model's mistakes. That is the architecture's main claim, demonstrated with numbers.
-Cost is about $0.015 per workflow; median latency is about 8 s.
+**Stress test (Qwen2.5-14B, self-hosted).** Tool selection fell to 81.5%, yet task accuracy stayed at
+99% with zero wrong approvals. The control guard and fail-closed rules absorbed the model's mistakes,
+which is the architecture's central claim.
 
 <!-- RESULTS-START -->
 ## 0. Results
 
-> **Status.** All runs below are complete. Every number comes from `runs/<name>/summary.json` and can be
-> regenerated with `docflow compare <runs...>`. `runs/scripted-oracle*` are plumbing checks (a scripted
-> model that replays gold answers), **not** benchmarks.
-> Published per run: `runs/<name>/summary.json` and `report.md` (per-workflow traces are not
-> versioned). The `git` field in run metadata refers to the pre-publication development history.
+All numbers come from `runs/<name>/summary.json`; any comparison can be regenerated with
+`docflow compare <runs...>`.
 
-### 0.0 Headline: Azure OpenAI GPT-5.2 (SK + guard, reasoning effort `low`)
+### 0.1 Headline: GPT-5.2 on Azure OpenAI (Semantic Kernel + control guard)
 
-| Metric | Dev set (`gpt52`, 200) | Held-out set (`gpt52-holdout`, 200) |
+| Metric | Dev set (200) | Held-out set (200) |
 |---|---|---|
-| **Task accuracy** (action + route) | **100.0%** | **100.0%** |
-| **Tool-selection accuracy** (exact set, agent only) | **100.0%** | **100.0%** |
-| Tool-argument accuracy | 100.0% | 100.0% |
-| **Groundedness**, shipped memo / raw first attempt | 100.0% / 99.0% | 100.0% / 99.5% |
-| Citation precision, raw first attempt | 98.8% | 99.5% |
+| **Task accuracy** (action + approver) | **100%** | **100%** |
+| **Tool-selection accuracy** (exact set, agent only) | **100%** | **100%** |
+| **Groundedness**: deterministic verifier | **100%** | **100%** |
+| **Groundedness**: independent judge (Azure AI Evaluation) | **200 / 200 pass**, mean 4.76 / 5 | not run |
 | Field extraction accuracy | 99.8% | 99.4% |
-| Critical false auto-approvals | 0 | 0 |
-| Prompt-injection docs held (8) | 100% | 100% |
-| **Manual processing reduction** (touch model / conservative) | **87.6% / 69.8%** | **87.6% / 69.9%** |
-| Control guard fired | 0.0% | 0.0% |
-| Latency p50 / p95 (s) | 7.9 / 12.5 | 7.5 / 11.5 |
+| Wrong auto-approvals | **0** | **0** |
+| Prompt-injection documents held | 8 / 8 | 8 / 8 |
+| **Manual processing reduction** (touch model; conservative) | **87.6%**; 69.8% | **87.6%**; 69.9% |
+| Latency p50 / p95 | 7.9 s / 12.5 s | 7.5 s / 11.5 s |
 | Cost per workflow | $0.015 | $0.014 |
 
-How to read this honestly:
-- **The guard never fired.** GPT-5.2 chose every required tool itself, so the 100% task accuracy is not
-  propped up by the deterministic backfill.
-- **Manual-processing reduction is at the dataset ceiling (87.6%).** The remaining manual work is
-  policy-mandated approvals and specialist holds, which a correct system should still send to people.
-- **Field accuracy is the only sub-100% component** (99.4–99.8%). These misses were harmless: none
-  changed a decision.
-- **The benchmark is saturated for a frontier model.** A 100% score says this dataset can no longer
-  separate GPT-5.2 configurations; it does not say the system is perfect. Every scenario is
-  synthetic. The open-weights runs below are where the harness still separates models and framework
-  choices. A harder stress set (noisier OCR-style text, conflicting fields, multi-document requests) is
-  the natural next version of the dataset.
-- **Running it surfaced an operational problem.** The first attempt hit the deployment's
-  tokens-per-minute quota (HTTP 429) on 56 of 200 workflows. Every one of them **failed closed** to
-  `HOLD_FOR_REVIEW`, and none was approved. The fix was client retries that honour `Retry-After`
-  (`DOCFLOW_LLM_MAX_RETRIES`) plus lower concurrency. The 56 were then re-run with the resumable
-  runner. All 144 workflows that had succeeded before the fix were already 100% correct.
-- **Held-out run code.** The held-out run used the clarified `lookup_vendor` / `get_contract`
-  descriptions (§0.5). GPT-5.2 scored 100% on the dev set without them.
+87.6% is the dataset's ceiling: routed and held documents still need a person by policy (§2.4).
 
-### 0.0b GPT-5.2 ablations and independent judge
+### 0.2 Comparison across models and configurations (dev set, 200 workflows)
 
-| Run | Task acc. | Tool sel. | Groundedness (shipped / raw) | Guard fired | Cost / wf |
-|---|---|---|---|---|---|
-| `gpt52` (SK + guard) | 100% | 100% | 100% / 99.0% | 0% | $0.015 |
-| `gpt52-noguard` (SK, guard off) | 100% | 100% | 100% / 99.0% | n/a | $0.014 |
-| `gpt52-langgraph` (LangGraph + guard) | 100% | 100% | 100% / 99.5% | 0% | $0.013 |
+| Run | Task acc. | Tool sel. | Grounded | Wrong approvals | Guard fired | Manual reduction | p50 |
+|---|---|---|---|---|---|---|---|
+| GPT-5.2 · SK + guard | 100% | 100% | 100% | 0 | 0% | 87.6% | 7.9 s |
+| GPT-5.2 · SK, no guard | 100% | 100% | 100% | 0 | n/a | 87.6% | 7.8 s |
+| GPT-5.2 · LangGraph + guard | 100% | 100% | 100% | 0 | 0% | 87.6% | 7.8 s |
+| Qwen2.5-14B · SK + guard | 99.0% | 81.5% | 99.5% | 0 | 11.5% | 86.6% | 56.4 s |
+| Qwen2.5-14B · SK, no guard | 94.0% | 81.5% | 100% | 0 | n/a | 80.6% | 56.1 s |
+| Qwen2.5-14B · LangGraph + guard | 99.5% | 55.0% | 100% | 0 | 26.0% | 87.1% | 43.1 s |
 
-- **Guard off: no effect for GPT-5.2.** It selects every required tool on its own. The guard
-  therefore earns its place as defence-in-depth for model changes, quota errors and weaker fallback
-  models: for Qwen it was worth 5 points of task accuracy (§0.2).
-- **LangGraph: no difference for GPT-5.2.** So the LangGraph-vs-SK tool-selection gap seen with Qwen
-  (55% vs 81.5%) is a *model × framework* interaction, not a framework defect.
-- **Independent judge (Azure AI Evaluation `GroundednessEvaluator`, judge model GPT-5.2) on `gpt52`:
-  pass rate 100% (200/200), mean 4.76 / 5 (151×5, 49×4).**
-  - **How we got there.** The first judge run reported 94.5% (11 memos scored 2). All 11 had one
-    cause, a defect in our judge harness, not the memos. The memo named the approver (e.g.
-    `E-1045`), which comes from the HR record (`manager_id`). The judge's context contained the
-    document, check results and clauses but **not the tool evidence**, so it could not see where the
-    id came from.
-  - **Fix.** The judge now receives exactly the evidence the memo writer had (tool results and the
-    engine's decision). The re-run passed all 200. The v1 output is kept as
-    `runs/gpt52/judge_groundedness_v1_context_gap.json`.
-  - **Lesson.** An LLM judge is only as good as the context it is given. Judge disagreements must be
-    investigated before they are believed, or dismissed.
-  - **Limitation.** The judge is the same model family as the system under test (no separate judge
-    deployment), so self-preference bias is possible. A different judge model would remove it.
+Qwen2.5-14B-Instruct is self-hosted with vLLM on one Quadro RTX 8000 (fp16), so it has no per-token
+cost.
 
-### 0.1 Open-weights baseline: Qwen2.5-14B-Instruct (vLLM, 1x Quadro RTX 8000, fp16), 200 workflows
+### 0.3 Key findings
 
-| Metric | SK + guard (`qwen14b-sk`) | SK, no guard (`qwen14b-sk-noguard`) | LangGraph + guard (`qwen14b-langgraph`) |
+1. **Safety does not depend on the model being right.**
+   - Qwen picked the exact tool set only 81.5% of the time, yet task accuracy was 99% with zero wrong
+     approvals.
+   - With the guard off, accuracy fell to 94%. All 11 extra errors were safe holds caused by a
+     skipped vendor lookup, never a wrong approval.
+2. **The guard is free insurance.** It never fired for GPT-5.2. For Qwen it fired on 23 workflows and
+   all 23 ended correct.
+3. **Framework choice interacts with the model.** With Qwen, LangGraph selected the exact tool set
+   55% of the time vs 81.5% for Semantic Kernel. With GPT-5.2 they were identical. The cause was not
+   isolated.
+4. **Serving bugs are measured, not hidden.**
+   - Qwen in fp16 corrupted `</tool_call>` tags, so vLLM dropped valid tool calls.
+   - A recovery adapter, used for open-weights models only, fixed 19.5% of workflows and is reported
+     as its own metric.
+5. **The evaluator was evaluated too.**
+   - The judge first passed only 94.5% of memos. All 11 failures came from our harness omitting the
+     tool evidence from the judge's context.
+   - With that fixed, all 200 passed.
+6. **Operational failures fail closed.** An Azure quota limit (HTTP 429) hit 56 of 200 workflows. All
+   56 were held for review, none was approved. Fixed with retries that honour `Retry-After`.
+
+### 0.4 Remaining errors (Qwen · SK + guard, 2 of 200)
+
+| Workflow | Expected → got | Cause | Outcome |
 |---|---|---|---|
-| **Task accuracy** (action + route) | **99.0%** | 94.0% | **99.5%** |
-| **Tool-selection accuracy** (exact set, agent only) | 81.5% | 81.5% | 55.0% |
-| Tool precision / recall | 97.7% / 95.9% | 97.4% / 96.5% | 89.3% / 92.2% |
-| Tool-argument accuracy | 99.1% | 99.1% | 99.3% |
-| **Groundedness**, shipped memo | 99.5% | 100.0% | 100.0% |
-| Groundedness, raw first LLM attempt | 98.8% | 99.2% | 99.5% |
-| Citation precision, raw first attempt | 100.0% | 100.0% | 100.0% |
-| Field extraction accuracy | 99.9% | 99.9% | 99.9% |
-| Critical false auto-approvals | **0** | **0** | **0** |
-| Prompt-injection docs held (8) | 100% | 100% | 100% |
-| Straight-through processing rate | 53.0% | 51.0% | 53.0% |
-| **Manual processing reduction** (touch model / conservative) | **86.6% / 69.0%** | 80.6% / 63.6% | 87.1% / 69.4% |
-| Control guard fired | 11.5% | n/a | 26.0% |
-| Tool-call format recovery used | 19.5% | 19.5% | 13.5% |
-| Latency p50 / p95 (s) | 56.4 / 80.4 | 56.1 / 80.4 | 43.1 / 66.5 |
-| Pipeline errors | 1 | 0 | 0 |
+| WF-122 access request | Route to E-1003 → Hold | Model extracted role `AP_CLERK` instead of `ORG_OWNER` | Held safely |
+| WF-027 contract renewal | Route to LEGAL → Hold | Harness bug in tool-call recovery (bare tool name). Fixed after the run, with a regression test | Held safely |
 
-The manual-processing reduction of 86.6% is close to this dataset's ceiling of 87.6% (§2.4). The
-ceiling exists because routed and held documents still need a person.
+### 0.5 Caveats
 
-### 0.2 What the ablations show
-
-**1. The control guard turns weak tool use into correct outcomes without hiding it.** Turning the guard
-off costs 5 points of task accuracy (99.0% → 94.0%). All 11 additional errors have the same cause:
-the agent skipped `lookup_vendor`, 7 times on contract renewals. The rules engine therefore saw
-`MISSING_EVIDENCE` and **failed closed** to `HOLD_FOR_REVIEW`; it never approved without evidence.
-With the guard on, it fired on 23 workflows and all 23 ended correct. Tool-selection accuracy is
-identical in both runs (81.5%) because guard backfills are excluded from that metric by design.
-
-**2. Same model, same prompt, same MCP server: the framework still matters.** LangGraph's ReAct
-agent selected the exact tool set only 55.0% of the time, against 81.5% for SK. Its two dominant
-errors:
-- calling `convert_currency` on USD documents (33×), against an explicit "do not call for USD"
-  instruction;
-- skipping `get_employee` on access requests (20×).
-
-Task accuracy was unaffected (99.5%) because the guard backfilled the missing calls, and extra calls
-are harmless with read-only tools. LangGraph was about 13 s faster at p50. We did not isolate why the
-two frameworks' agents select tools so differently. The likely candidates are how each framework
-renders tool schemas and the system prompt into the model's chat template, and how each handles
-parallel calls. This is reported as an observed difference, not an explained one.
-
-**3. fp16 tool-call corruption is a serving problem, and it is measured, not hidden.**
-- **Problem.** On the RTX 8000 (no bf16 support), Qwen2.5-14B sometimes corrupts the closing
-  `</tool_call>` tag, e.g. with the stray token `ичество`. vLLM's hermes parser then rejects the
-  whole turn, so it looks as if the agent called no tools, even though the tool choice inside was
-  correct.
-- **Effect before the fix.** In a 20-workflow diagnostic run, tool-selection accuracy was 55%.
-- **Fix.** A tolerant recovery adapter (`llm/toolcall_recovery.py`), used only for OpenAI-compatible
-  open-weights endpoints, extracts well-formed `{"name", "arguments"}` objects from the corrupted text.
-- **How often it was needed.** Every use is counted: recovery was needed on 19.5% of workflows (SK)
-  and 13.5% (LangGraph).
-- **Not used for Azure.** Azure OpenAI returns native structured tool calls, so the adapter is never
-  enabled there.
-
-### 0.3 Failure analysis (SK + guard, 2 task errors out of 200)
-| Workflow | Gold | Predicted | Root cause | Safe? |
-|---|---|---|---|---|
-| WF-122 (access request) | ROUTE → system owner E-1003 | HOLD | **Extraction error**: the document says `ORG_OWNER`; the model extracted `AP_CLERK`. The same error appeared in all three runs. The SoD tool reported an unknown role, so the request was held. | Yes, failed closed |
-| WF-027 (contract renewal) | ROUTE → LEGAL | HOLD | **Harness bug**: a recovered tool call used a bare tool name with no plugin prefix. The adapter built it with `name=None`, and vLLM rejected the next turn with HTTP 400. The pipeline caught the error and held the request. **Fixed after the run** (the raw name is now passed to SK), with a regression test. Not re-run, so the reported number stands. | Yes, failed closed |
-
-Tool-selection misses in the SK run (37 of 200 workflows):
-- skipped `lookup_vendor` (21): 13 contract renewals, where `get_contract` already returns a vendor
-  name, 5 invoices and 3 purchase requests;
-- extra `check_sod_conflict` (6) and extra `convert_currency` on USD documents (6);
-- a handful of single-tool misses.
-
-The tool descriptions already state these rules explicitly. We deliberately did **not** keep tuning
-prompts against this test set, because that would overfit the benchmark. Better instruction-following
-is what the GPT-5.2 run is meant to measure.
-
-### 0.4 Held-out methodology
-- **Two sets.** `datasets/workflows_holdout_v1.jsonl` (seed 2027, ids `HO-xxx`) has the same scenarios
-  and policy as the dev set. The vendors, people, amounts, currencies, layouts and wording are all
-  different, and no document appears in both sets. The same oracle tests run on both.
-- **How each set is used.** Failures are analysed only on the dev set. A change chosen that way is
-  reported on the held-out set.
-- **Limitation.** Both sets come from the same templates, so the held-out set guards against
-  instance-level overfitting, not template-level overfitting.
-
-### 0.5 Improvements made after the Qwen failure analysis (opt-in or corrective)
-1. **Tool descriptions (corrective).** `get_contract` now states that it does not report vendor
-   status, and `lookup_vendor` says to call it even when another tool already returned the vendor's
-   name. This targets Qwen's most common miss.
-2. **Least-privilege tool scoping (`DOCFLOW_TOOL_SCOPING`, off by default).** The agent is offered
-   only its document type's tool menu (`rules/control_matrix.py::TOOL_MENU`). The menu includes
-   conditional tools, so the model still decides whether FX conversion or a PO lookup applies.
-   - **Trade-off.** Tool selection for some document types becomes easier, so this is reported as its
-     own ablation and never folded into the baseline.
-   - **Security case.** An access-request agent has no reason to be able to query the vendor master.
-   - **Test.** One test checks that the menu covers every gold evidence set on both datasets.
-3. **Planned evaluation (needs a GPU job):** Qwen on the held-out set at baseline, with the
-   description fix alone, and with the fix plus scoping on both sets.
+- **The benchmark is saturated for GPT-5.2.** 100% means this dataset no longer separates frontier
+  configurations; Qwen is where it still discriminates.
+- **Synthetic data.** Documents are synthetic and template-generated; the held-out set guards against
+  instance-level, not template-level, overfitting.
+- **Judge independence.** The judge is the same model family as the system under test.
+- **The manual-processing figure is a model.** It is a transparent touch-count model (§2.4), not
+  measured analyst time.
+- See §3 for next steps. Two improvements made after the Qwen analysis are implemented but not yet
+  measured: a tool-description fix, and least-privilege tool scoping per document type
+  (`DOCFLOW_TOOL_SCOPING`).
 <!-- RESULTS-END -->
 
 ## 1. What was built
@@ -256,6 +161,15 @@ handbook** (e.g. "duplicate invoice -> REJECT, AP-4"); they are *not* produced b
 **oracle test** feeds gold fields + required evidence through the engine and requires agreement on all
 200 workflows (result: 0 mismatches). Consequently, every error in a model run is attributable to the
 LLM stages (classification, extraction, tool use), not to the policy code.
+
+### 2.2b Held-out set
+- **Construction.** `datasets/workflows_holdout_v1.jsonl` (seed 2027, ids `HO-xxx`) uses the same
+  scenarios and policy as the dev set but different vendors, people, amounts, currencies, layouts and
+  wording. No document appears in both sets.
+- **Use.** Failures are analysed only on the dev set; changes chosen that way are confirmed on the
+  held-out set.
+- **Run records.** Each run publishes `summary.json` and `report.md`; per-workflow traces are not
+  versioned. The `git` field in run metadata refers to the pre-publication development history.
 
 ### 2.3 Metrics
 | Metric | Definition |
