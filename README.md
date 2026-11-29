@@ -155,3 +155,7 @@ same review endpoint) and swap SQLite for PostgreSQL / Cosmos DB behind the same
 | `datasets/` | `workflows_v1.jsonl` (dev), `workflows_holdout_v1.jsonl` (held-out) |
 | `runs/<name>/` | Published benchmark results: `summary.json`, `report.md` |
 | `docs/` | `REPORT.md` (results), `ARCHITECTURE.md` (decisions), `architecture.svg` |
+
+## License
+
+[MIT](LICENSE)

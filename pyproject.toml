@@ -5,6 +5,8 @@ description = "DocFlow - enterprise document-to-action agent (Semantic Kernel, L
 authors = [
     { name = "YaashuDave" }
 ]
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.12"
 dependencies = [
     "azure-ai-evaluation>=1.18.12",
